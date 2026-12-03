@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sistem Penilaian Tapak Strategik Kerajaan (Matriks Risiko &amp; LCC — Versi 2026)</title>
+  <title>Sistem Penilaian Tapak Bagi Projek  Kerajaan — Versi 2026</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
@@ -218,7 +218,7 @@
             <i data-lucide="compass" class="w-5 h-5"></i>
           </div>
           <div>
-            <h3 class="text-base sm:text-lg font-extrabold">Kit Alat Digital Percuma (Semakan Meja)</h3>
+            <h3 class="text-base sm:text-lg font-extrabold">Rujukan laman Web bagi semakan awalan</h3>
             <p class="text-xs text-slate-300">5 Portal &amp; Aplikasi Rasmi Kerajaan untuk semakan awal di meja dan verifikasi lapangan</p>
           </div>
         </div>
@@ -294,12 +294,12 @@
           <div>
             <div class="flex flex-wrap items-center gap-2">
               <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded bg-gov-gold text-gov-navy">
-                Versi 2026 • Gred Pelaburan Awam
+                Versi 2026 • 
               </span>
-              <span class="text-xs text-slate-300">Piawaian JKR, Akta 172 &amp; Pengurusan Nilai (MoF / KE)</span>
+              <span class="text-xs text-slate-300">Bahagian  Pengurusan Nilai  Kementerian Ekonomi</span>
             </div>
             <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight mt-1">
-              Sistem Penilaian Tapak Strategik Kerajaan (Matriks Risiko &amp; LCC)
+              Sistem Penilaian Tapak Bagi Projek  Kerajaan
             </h1>
             <p class="text-xs text-slate-300 mt-0.5">
               Saringan Mandatori (Lulus / Gagal), Matriks Wajaran 100 Markah &amp; Penjanaan Laporan Eksekutif
@@ -740,7 +740,7 @@
                 </div>
               </div>
               <div class="border border-slate-300 rounded-xl p-3.5 bg-slate-50/60">
-                <div class="font-bold text-slate-800">Disahkan &amp; Diperakukan Oleh (Pengerusi Jawatankuasa):</div>
+                <div class="font-bold text-slate-800">Disahkan &amp; Diperakukan Oleh (Pegawai Teknikal):</div>
                 <div class="h-11 border-b border-dashed border-slate-400 mt-3 mb-2"></div>
                 <div class="space-y-0.5 text-slate-700">
                   <div><strong>Nama &amp; Jawatan:</strong> ________________________________________</div>
@@ -778,7 +778,7 @@
   <!-- FOOTER (NO PRINT) -->
   <footer class="bg-gov-dark text-slate-400 text-xs py-5 mt-10 border-t border-slate-800 no-print">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2">
-      <div>Sistem Penilaian Tapak Strategik Kerajaan (Matriks Risiko &amp; LCC — Versi 2026)</div>
+      <div>Sistem Penilaian Tapak Bagi Projek  Kerajaan — Versi 2026</div>
       <div>Rujukan: Garis Panduan Geoteknikal JKR, Akta 172, Pengurusan Nilai (MoF / KE) &amp; Portal GIS Kerajaan</div>
     </div>
   </footer>
@@ -789,467 +789,467 @@
     // 1. DATA: FASA 1 — 15 KRITERIA SARINGAN MANDATORI (LULUS / GAGAL)
     // =========================================================================
     const fasa1Criteria = [
-      {
-        id: 1,
-        title: "Bebas Bahaya Geoteknikal (Cerun <35°)",
-        lulus: "Keadaan Topografi: Tapak berada di cerun Kelas I, II, atau III (kecerunan ≤ 35°).",
-        gagal: "Berada di Cerun Kelas IV (kecerunan > 35°).",
-        method: "Atas Talian: Semak profil ketinggian menggunakan Google Earth Pro (Elevation Profile) atau portal i-Plan PLANMalaysia. Lawatan Tapak: Periksa secara visual; jika cerun terlalu curam untuk didaki dengan berjalan kaki atau ada kesan tanah runtuh lama, rujuk JMG / JKR Cerun.",
-        evidence: "Peta kecerunan / Ulasan ringkas JMG atau JKR."
-      },
-      {
-        id: 2,
-        title: "Bebas Bahaya Seismik (Seismic Hazard Map JMG)",
-        lulus: "Keadaan Geologi: Tapak berada di luar zon garisan sesar gempa (seismik) aktif.",
-        gagal: "Terletak di atas garisan sesar gempa (seismik) aktif.",
-        method: "Semakan Dokumen: Rujuk Peta Bahaya Seismik Malaysia terbitan JMG (MyGeoMap) atau mohon pengesahan bertulis daripada pejabat JMG Negeri sama ada lot merentasi garisan sesar aktif.",
-        evidence: "Surat pengesahan / cetakan peta JMG."
-      },
-      {
-        id: 3,
-        title: "Bebas Pencemaran Tanah",
-        lulus: "Keselamatan Tanah: Tanah bebas daripada mendapan atau bahan toksik; bagi kes tanah bekas lombong, pelan rawatan tapak mestilah telah diluluskan oleh Jabatan Alam Sekitar (JAS).",
-        gagal: "Tanah bekas lombong yang mendap atau bertoksik tanpa pelan rawatan diluluskan Jabatan Alam Sekitar (JAS).",
-        method: "Semakan Sejarah & Tapak: Semak rekod guna tanah terdahulu di Pejabat Tanah (PTG/PDT) bagi mengesan bekas lombong atau tapak pelupusan. Di tapak, perhatikan air bertakung berwarna pelik, bau kimia, sisa toksik, atau lubang mendapan.",
-        evidence: "Rekod carian tanah / Surat kelulusan pelan rawatan JAS (jika bekas lombong)."
-      },
-      {
-        id: 4,
-        title: "Bebas Isu Setinggan",
-        lulus: "Tapak bebas sepenuhnya daripada sebarang penempatan setinggan tegar.",
-        gagal: "Wujud penempatan setinggan tegar di atas tapak cadangan.",
-        method: "Lawatan Tapak & Agensi: Lakukan pemeriksaan fizikal di seluruh lot menggunakan kamera bergeotag (GPS timestamped photo) atau dron untuk mengesan rumah papan/zink haram, serta semak rekod bancian dengan PBT / Pejabat Daerah.",
-        evidence: "Gambar bertarikh di tapak & pengesahan PBT."
-      },
-      {
-        id: 5,
-        title: "Bebas Isu Pencerobohan Tanah dengan Binaan Kekal",
-        lulus: "Tanah dengan hak milik sah tanpa sebarang pencerobohan binaan kekal tidak sah.",
-        gagal: "Struktur kekal dibina tanpa Kebenaran Merancang (KM) atau pelan bangunan PBT, atau pencerobohan fizikal di atas tanah tanpa hak milik sah.",
-        method: "Semakan Sempadan: Padankan pelan ukur dengan sempadan sebenar menggunakan aplikasi telefon pintar JUPEM MyLot. Perhatikan struktur konkrit (bengkel, rumah ibadat tanpa kebenaran, tembok jiran) dan semak status KM dengan PBT.",
-        evidence: "Paparan MyLot & semakan status KM di PBT."
-      },
-      {
-        id: 6,
-        title: "Tiada Isu Pemilikan Tanah",
-        lulus: "Tanah berstatus hak milik Kerajaan (PTP/Negeri), ATAU proses Pengambilan Balik Tanah (PBT) bagi tanah persendirian telah selesai dan peruntukannya diluluskan.",
-        gagal: "Tanah hak milik persendirian yang memerlukan Pengambilan Balik Tanah (PBT) tetapi tiada peruntukan berasingan diluluskan atau pengambilan masih belum selesai.",
-        method: "Carian Rasmi: Lakukan Carian Rasmi Hak Milik di Pejabat Tanah untuk mengesahkan pemilik berdaftar adalah Pesuruhjaya Tanah Persekutuan (PTP) atau Kerajaan Negeri. Jika tanah swasta, semak surat kelulusan peruntukan Pengambilan Balik Tanah (APT).",
-        evidence: "Sijil Carian Rasmi / Surat kelulusan bajet APT (MoF / KE)."
-      },
-      {
-        id: 7,
-        title: "Kawasan Warisan Kebangsaan / Arkeologi Dilindungi Mutlak",
-        lulus: "Tapak berada di luar kawasan yang diwartakan sebagai Kawasan Warisan Kebangsaan atau Rizab Arkeologi yang dilindungi.",
-        gagal: "Terletak di dalam Kawasan Warisan Kebangsaan atau Rizab Arkeologi yang dilindungi mutlak di bawah undang-undang Persekutuan.",
-        method: "Semakan Daftar Warta: Semak pangkalan data warta di laman web Jabatan Warisan Negara (JWN) atau mohon surat pengesahan bertulis daripada JWN / Muzium Negeri.",
-        evidence: "Surat pengesahan bebas zon warisan daripada JWN."
-      },
-      {
-        id: 8,
-        title: "Pematuhan Warta Rancangan Tempatan (RT) / RSN",
-        lulus: "Cadangan pemajuan dan guna tanah mematuhi sepenuhnya peruntukan Warta Rancangan Tempatan (RT) dan Rancangan Struktur Negeri (RSN) di bawah Seksyen 18 & 19 (Akta 172).",
-        gagal: "Guna tanah yang dicadangkan bercanggah dengan Warta Rancangan Tempatan (RT) atau Rancangan Struktur Negeri (RSN) yang sedang berkuat kuasa.",
-        method: "Semakan Portal & PBT: Semak zon guna tanah lot di portal i-Plan PLANMalaysia atau mohon Surat Pengesahan Zon Guna Tanah daripada Jabatan Perancang Bandar PBT (Akta 172).",
-        evidence: "Cetakan zon guna tanah i-Plan / Surat PBT."
-      },
-      {
-        id: 9,
-        title: "Bebas Koridor Utiliti & Infrastruktur Utama",
-        lulus: "Tapak pembinaan berada di luar kawasan rizab infrastruktur utama (Rizab Lebuh Raya, Pylon TNB, paip gas, rel, dan sungai) atau mempunyai kelulusan rasmi aktiviti berimpak rendah.",
-        gagal: "Pembinaan bangunan menceroboh rizab infrastruktur utama (Pylon TNB, paip gas utama, rel KTMB, lebuh raya, atau rizab sungai) tanpa kelulusan agensi.",
-        method: "Lawatan Tapak & Pelan: Perhatikan kewujudan menara Pylon TNB, penanda kuning/merah laluan paip gas PETRONAS, landasan KTMB, rizab lebuh raya (LLM), atau sungai di dalam lot.",
-        evidence: "Pelan ukur / ulasan agensi utiliti berkaitan."
-      },
-      {
-        id: 10,
-        title: "Urusan Pajakan, Pendaftaran Hak Milik & Tukar Syarat Selesai",
-        lulus: "Segala urusan perolehan hak milik diselesaikan sebelum pemajuan bermula; pajakan lama diserahkan kembali, PBN meluluskan pemberimilikan baharu dan hak milik rasmi berdaftar atas nama pemohon.",
-        gagal: "Tanah masih dalam pajakan lama, urusan pendaftaran hak milik atau tukar syarat nyata tanah masih belum diselesaikan mengikut Kanun Tanah Negara.",
-        method: "Semakan Geran Tanah: Periksa ruangan Syarat Nyata pada salinan hak milik terkini; pastikan ia selari dengan kegunaan projek (bukan lagi status Pertanian atau Pajakan Individu) dan tiada kaveat aktif.",
-        evidence: "Salinan Geran Tanah terkini."
-      },
-      {
-        id: 11,
-        title: "Pematuhan Penuh Zon Alam Sekitar (KSAS Tahap 1 & Pantai)",
-        lulus: "Tapak berada di luar Kawasan Sensitif Alam Sekitar (KSAS) Tahap 1, di luar Zon Hakisan Pantai, dan mematuhi anjakan Rizab Sungai.",
-        gagal: "Berada di dalam Kawasan Sensitif Alam Sekitar (KSAS) Tahap 1 (hutan paya bakau/gambut sensitif), atau menceroboh Rizab Sungai / Zon Hakisan Pantai.",
-        method: "Semakan GIS & JPS: Semak lapisan peta KSAS melalui portal i-Plan PLANMalaysia serta ukur jarak anjakan sungai/pantai dengan merujuk JPS dan Jabatan Perhutanan.",
-        evidence: "Cetakan peta KSAS / ulasan JPS."
-      },
-      {
-        id: 12,
-        title: "Pematuhan Penuh Zon Penampan Kilang / Industri",
-        lulus: "Tapak mematuhi sepenuhnya spesifikasi jarak Zon Penampan Kilang / Industri yang ditetapkan oleh PLANMalaysia dan JAS.",
-        gagal: "Gagal mematuhi jarak minimum Zon Penampan Kilang / Industri berhampiran.",
-        method: "Pengukuran Peta: Guna fungsi Measure Distance pada Google Maps untuk mengukur jarak lurus dari sempadan tapak ke pagar kilang terdekat dan bandingkan dengan garis panduan PLANMalaysia / JAS (50m–500m+ mengikut jenis industri).",
-        evidence: "Tangkap layar (screenshot) ukuran jarak Google Maps."
-      },
-      {
-        id: 13,
-        title: "Tiada Keterasingan Ekstrim / Ada Akses Bomba",
-        lulus: "Tapak mempunyai jarak laluan masuk ≤ 2.0 km dan dilengkapi laluan akses kecemasan mandatori (Bomba) yang mematuhi spesifikasi (atau pengecualian markas keselamatan strategik).",
-        gagal: "Lokasi terlalu terasing (> 2.0 km jalan masuk) atau tiada rizab laluan akses kecemasan mandatori untuk jentera Bomba.",
-        method: "Pengukuran Laluan: Ukur jarak jalan berturap dari jalan utama ke pintu masuk tapak menggunakan odometer kereta atau Google Maps (≤ 2.0 km) dan pastikan ada rizab jalan sah menyentuh sempadan lot untuk jentera Bomba.",
-        evidence: "Pelan menunjukkan rizab jalan & ukuran jarak Google Maps."
-      },
-      {
-        id: 14,
-        title: "Keluasan Bersih Lulus (Selepas Tolak Zon Penampan)",
-        lulus: "Baki keluasan tanah selepas ditolak Zon Penampan dan anjakan sempadan (setback) adalah mencukupi dan praktikal untuk bangunan utama mengikut syarat PBT.",
-        gagal: "Selepas ditolak Zon Penampan dan anjakan sempadan (setback), baki saiz tanah tidak memadai untuk memuatkan bangunan utama mengikut syarat PBT.",
-        method: "Kiraan Mudah Tapak: Ambil luas kasar tanah daripada geran, tolak anggaran 25%–30% untuk anjakan bangunan (setback), jalan dalaman, dan tempat letak kereta. Bandingkan baki luas dengan keperluan ruang (SOA) projek.",
-        evidence: "Jadual kiraan perbandingan luas bersih vs SOA."
-      },
-      {
-        id: 15,
-        title: "Akses Utiliti Dalam Grid (≤ 2.0 km / Off-Grid Terancang)",
-        lulus: "Jarak ke punca bekalan air dan elektrik adalah ≤ 2.0 km, ATAU kos penyambungan luar / reka bentuk kelestarian kendiri (off-grid) telah diperuntukkan.",
-        gagal: "Jarak punca bekalan elektrik dan air melebihi 2.0 km tanpa peruntukan penyambungan luar atau pelan kelestarian kendiri (off-grid).",
-        method: "Lawatan Tapak & Peta: Kesan tiang elektrik TNB, pencawang terdekat, dan paip utama air di sekitar kawasan, kemudian ukur jarak ke tapak menggunakan Google Maps (≤ 2.0 km). Jika > 2.0 km, semak sama ada bajet off-grid disertakan.",
-        evidence: "Ukuran jarak Google Maps / bukti peruntukan off-grid."
-      }
-    ];
+  {
+    "id": 1,
+    "title": "Bebas Bahaya Geoteknikal (Cerun <35°)",
+    "lulus": "Keadaan Topografi: Tapak berada di cerun Kelas I, II, atau III (kecerunan ≤ 35°).",
+    "gagal": "Berada di Cerun Kelas IV (kecerunan > 35°).",
+    "method": "Atas Talian: Semak profil ketinggian menggunakan Google Earth Pro (Elevation Profile) atau portal i-Plan PLANMalaysia. Lawatan Tapak: Periksa secara visual; jika cerun terlalu curam untuk didaki dengan berjalan kaki atau ada kesan tanah runtuh lama, rujuk JMG / JKR Cerun.",
+    "evidence": "Peta kecerunan / Ulasan ringkas JMG atau JKR."
+  },
+  {
+    "id": 2,
+    "title": "Bebas Bahaya Seismik (Seismic Hazard Map JMG)",
+    "lulus": "Keadaan Geologi: Tapak berada di luar zon garisan sesar gempa (seismik) aktif.",
+    "gagal": "Terletak di atas garisan sesar gempa (seismik) aktif.",
+    "method": "Semakan Dokumen: Rujuk Peta Bahaya Seismik Malaysia terbitan JMG (MyGeoMap) atau mohon pengesahan bertulis daripada pejabat JMG Negeri sama ada lot merentasi garisan sesar aktif.",
+    "evidence": "Surat pengesahan / cetakan peta JMG."
+  },
+  {
+    "id": 3,
+    "title": "Bebas Pencemaran Tanah",
+    "lulus": "Keselamatan Tanah: Tanah bebas daripada mendapan atau bahan toksik; bagi kes tanah bekas lombong, pelan rawatan tapak mestilah telah diluluskan oleh Jabatan Alam Sekitar (JAS).",
+    "gagal": "Tanah bekas lombong yang mendap atau bertoksik tanpa pelan rawatan diluluskan Jabatan Alam Sekitar (JAS).",
+    "method": "Semakan Sejarah & Tapak: Semak rekod guna tanah terdahulu di Pejabat Tanah (PTG/PDT) bagi mengesan bekas lombong atau tapak pelupusan. Di tapak, perhatikan air bertakung berwarna pelik, bau kimia, sisa toksik, atau lubang mendapan.",
+    "evidence": "Rekod carian tanah / Surat kelulusan pelan rawatan JAS (jika bekas lombong)."
+  },
+  {
+    "id": 4,
+    "title": "Bebas Isu Setinggan",
+    "lulus": "Tapak bebas sepenuhnya daripada sebarang penempatan setinggan tegar.",
+    "gagal": "Wujud penempatan setinggan tegar di atas tapak cadangan.",
+    "method": "Lawatan Tapak & Agensi: Lakukan pemeriksaan fizikal di seluruh lot menggunakan kamera bergeotag (GPS timestamped photo) atau dron untuk mengesan rumah papan/zink haram, serta semak rekod bancian dengan PBT / Pejabat Daerah.",
+    "evidence": "Gambar bertarikh di tapak & pengesahan PBT."
+  },
+  {
+    "id": 5,
+    "title": "Bebas Isu Pencerobohan Tanah dengan Binaan Kekal",
+    "lulus": "Tanah dengan hak milik sah tanpa sebarang pencerobohan binaan kekal tidak sah.",
+    "gagal": "Struktur kekal dibina tanpa Kebenaran Merancang (KM) atau pelan bangunan PBT, atau pencerobohan fizikal di atas tanah tanpa hak milik sah.",
+    "method": "Semakan Sempadan: Padankan pelan ukur dengan sempadan sebenar menggunakan aplikasi telefon pintar JUPEM MyLot. Perhatikan struktur konkrit (bengkel, rumah ibadat tanpa kebenaran, tembok jiran) dan semak status KM dengan PBT.",
+    "evidence": "Paparan MyLot & semakan status KM di PBT."
+  },
+  {
+    "id": 6,
+    "title": "Tiada Isu Pemilikan Tanah",
+    "lulus": "Tanah berstatus hak milik Kerajaan (PTP/Negeri), ATAU proses Pengambilan Balik Tanah (PBT) bagi tanah persendirian telah selesai dan peruntukannya diluluskan.",
+    "gagal": "Tanah hak milik persendirian yang memerlukan Pengambilan Balik Tanah (PBT) tetapi tiada peruntukan berasingan diluluskan atau pengambilan masih belum selesai.",
+    "method": "Carian Rasmi: Lakukan Carian Rasmi Hak Milik di Pejabat Tanah untuk mengesahkan pemilik berdaftar adalah Pesuruhjaya Tanah Persekutuan (PTP) atau Kerajaan Negeri. Jika tanah swasta, semak surat kelulusan peruntukan Pengambilan Balik Tanah (APT).",
+    "evidence": "Sijil Carian Rasmi / Surat kelulusan bajet APT (MoF / KE)."
+  },
+  {
+    "id": 7,
+    "title": "Kawasan Warisan Kebangsaan / Arkeologi Dilindungi Mutlak",
+    "lulus": "Tapak berada di luar kawasan yang diwartakan sebagai Kawasan Warisan Kebangsaan atau Rizab Arkeologi yang dilindungi.",
+    "gagal": "Terletak di dalam Kawasan Warisan Kebangsaan atau Rizab Arkeologi yang dilindungi mutlak di bawah undang-undang Persekutuan.",
+    "method": "Semakan Daftar Warta: Semak pangkalan data warta di laman web Jabatan Warisan Negara (JWN) atau mohon surat pengesahan bertulis daripada JWN / Muzium Negeri.",
+    "evidence": "Surat pengesahan bebas zon warisan daripada JWN."
+  },
+  {
+    "id": 8,
+    "title": "Pematuhan Warta Rancangan Tempatan (RT) / RSN",
+    "lulus": "Cadangan pemajuan dan guna tanah mematuhi sepenuhnya peruntukan Warta Rancangan Tempatan (RT) dan Rancangan Struktur Negeri (RSN) di bawah Seksyen 18 & 19 (Akta 172).",
+    "gagal": "Guna tanah yang dicadangkan bercanggah dengan Warta Rancangan Tempatan (RT) atau Rancangan Struktur Negeri (RSN) yang sedang berkuat kuasa.",
+    "method": "Semakan Portal & PBT: Semak zon guna tanah lot di portal i-Plan PLANMalaysia atau mohon Surat Pengesahan Zon Guna Tanah daripada Jabatan Perancang Bandar PBT (Akta 172).",
+    "evidence": "Cetakan zon guna tanah i-Plan / Surat PBT."
+  },
+  {
+    "id": 9,
+    "title": "Bebas Koridor Utiliti & Infrastruktur Utama",
+    "lulus": "Tapak pembinaan berada di luar kawasan rizab infrastruktur utama (Rizab Lebuh Raya, Pylon TNB, paip gas, rel, dan sungai) atau mempunyai kelulusan rasmi aktiviti berimpak rendah.",
+    "gagal": "Pembinaan bangunan menceroboh rizab infrastruktur utama (Pylon TNB, paip gas utama, rel KTMB, lebuh raya, atau rizab sungai) tanpa kelulusan agensi.",
+    "method": "Lawatan Tapak & Pelan: Perhatikan kewujudan menara Pylon TNB, penanda kuning/merah laluan paip gas PETRONAS, landasan KTMB, rizab lebuh raya (LLM), atau sungai di dalam lot.",
+    "evidence": "Pelan ukur / ulasan agensi utiliti berkaitan."
+  },
+  {
+    "id": 10,
+    "title": "Urusan Pajakan, Pendaftaran Hak Milik & Tukar Syarat Selesai",
+    "lulus": "Segala urusan perolehan hak milik diselesaikan sebelum pemajuan bermula; pajakan lama diserahkan kembali, PBN meluluskan pemberimilikan baharu dan hak milik rasmi berdaftar atas nama pemohon.",
+    "gagal": "Tanah masih dalam pajakan lama, urusan pendaftaran hak milik atau tukar syarat nyata tanah masih belum diselesaikan mengikut Kanun Tanah Negara.",
+    "method": "Semakan Geran Tanah: Periksa ruangan Syarat Nyata pada salinan hak milik terkini; pastikan ia selari dengan kegunaan projek (bukan lagi status Pertanian atau Pajakan Individu) dan tiada kaveat aktif.",
+    "evidence": "Salinan Geran Tanah terkini."
+  },
+  {
+    "id": 11,
+    "title": "Pematuhan Penuh Zon Alam Sekitar (KSAS Tahap 1 & Pantai)",
+    "lulus": "Tapak berada di luar Kawasan Sensitif Alam Sekitar (KSAS) Tahap 1, di luar Zon Hakisan Pantai, dan mematuhi anjakan Rizab Sungai.",
+    "gagal": "Berada di dalam Kawasan Sensitif Alam Sekitar (KSAS) Tahap 1 (hutan paya bakau/gambut sensitif), atau menceroboh Rizab Sungai / Zon Hakisan Pantai.",
+    "method": "Semakan GIS & JPS: Semak lapisan peta KSAS melalui portal i-Plan PLANMalaysia serta ukur jarak anjakan sungai/pantai dengan merujuk JPS dan Jabatan Perhutanan.",
+    "evidence": "Cetakan peta KSAS / ulasan JPS."
+  },
+  {
+    "id": 12,
+    "title": "Pematuhan Penuh Zon Penampan Kilang / Industri",
+    "lulus": "Tapak mematuhi sepenuhnya spesifikasi jarak Zon Penampan Kilang / Industri yang ditetapkan oleh PLANMalaysia dan JAS.",
+    "gagal": "Gagal mematuhi jarak minimum Zon Penampan Kilang / Industri berhampiran.",
+    "method": "Pengukuran Peta: Guna fungsi Measure Distance pada Google Maps untuk mengukur jarak lurus dari sempadan tapak ke pagar kilang terdekat dan bandingkan dengan garis panduan PLANMalaysia / JAS (50m–500m+ mengikut jenis industri).",
+    "evidence": "Tangkap layar (screenshot) ukuran jarak Google Maps."
+  },
+  {
+    "id": 13,
+    "title": "Tiada Keterasingan Ekstrim / Ada Akses Bomba",
+    "lulus": "Tapak mempunyai jarak laluan masuk ≤ 2.0 km dan dilengkapi laluan akses kecemasan mandatori (Bomba) yang mematuhi spesifikasi (atau pengecualian markas keselamatan strategik).",
+    "gagal": "Lokasi terlalu terasing (> 2.0 km jalan masuk) atau tiada rizab laluan akses kecemasan mandatori untuk jentera Bomba.",
+    "method": "Pengukuran Laluan: Ukur jarak jalan berturap dari jalan utama ke pintu masuk tapak menggunakan odometer kereta atau Google Maps (≤ 2.0 km) dan pastikan ada rizab jalan sah menyentuh sempadan lot untuk jentera Bomba.",
+    "evidence": "Pelan menunjukkan rizab jalan & ukuran jarak Google Maps."
+  },
+  {
+    "id": 14,
+    "title": "Keluasan Bersih Lulus (Selepas Tolak Zon Penampan)",
+    "lulus": "Baki keluasan tanah selepas ditolak Zon Penampan dan anjakan sempadan (setback) adalah mencukupi dan praktikal untuk bangunan utama mengikut syarat PBT.",
+    "gagal": "Selepas ditolak Zon Penampan dan anjakan sempadan (setback), baki saiz tanah tidak memadai untuk memuatkan bangunan utama mengikut syarat PBT.",
+    "method": "Kiraan Mudah Tapak: Ambil luas kasar tanah daripada geran, tolak anggaran 25%–30% untuk anjakan bangunan (setback), jalan dalaman, dan tempat letak kereta. Bandingkan baki luas dengan keperluan ruang (SOA) projek.",
+    "evidence": "Jadual kiraan perbandingan luas bersih vs SOA."
+  },
+  {
+    "id": 15,
+    "title": "Akses Utiliti Dalam Grid (≤ 2.0 km / Off-Grid Terancang)",
+    "lulus": "Jarak ke punca bekalan air dan elektrik adalah ≤ 2.0 km, ATAU kos penyambungan luar / reka bentuk kelestarian kendiri (off-grid) telah diperuntukkan.",
+    "gagal": "Jarak punca bekalan elektrik dan air melebihi 2.0 km tanpa peruntukan penyambungan luar atau pelan kelestarian kendiri (off-grid).",
+    "method": "Lawatan Tapak & Peta: Kesan tiang elektrik TNB, pencawang terdekat, dan paip utama air di sekitar kawasan, kemudian ukur jarak ke tapak menggunakan Google Maps (≤ 2.0 km). Jika > 2.0 km, semak sama ada bajet off-grid disertakan.",
+    "evidence": "Ukuran jarak Google Maps / bukti peruntukan off-grid."
+  }
+];
 
     // =========================================================================
     // 2. DATA: FASA 2 — MATRIKS PEMARKAHAN STRATEGIK (100 MARKAH — 10 DIMENSI)
     // =========================================================================
     const fasa2Dimensions = [
-      {
-        code: "D1",
-        title: "Mandat Strategik & Keutamaan Dasar",
-        maxScore: 10,
-        criticalNote: "Wajaran Dasar & Tadbir Urus (10 Markah)",
-        options: {
-          HIJAU: {
-            score: 10,
-            label: "Keutamaan Kerajaan Negeri / Rancangan Induk Agensi / Arahan Kabinet.",
-            indicator: "Semak dokumen dasar projek: tersenarai rasmi dalam Rancangan Malaysia (RMK), Pelan Induk Agensi, atau Minit Jemaah Menteri.",
-            penerangan: "Projek selari dengan perancangan pembangunan jangka panjang Kerajaan (RMK) atau mendapat mandat terus Jemaah Menteri dengan siling peruntukan terancang.",
-            impak: "TIPIKAL — Proses kelulusan peruntukan (MoF / KE) dan penyelarasan antara agensi berjalan lancar mengikut jadual asal.",
-            mitigasi: "TIPIKAL — Kekalkan tadbir urus pemantauan projek sedia ada mengikut garis panduan Pengurusan Nilai.",
-            lcc: "TIPIKAL — Bajet pembangunan (CapEx) dan operasi tahunan (OpEx) telah diunjurkan secara seimbang."
-          },
-          KUNING: {
-            score: 5,
-            label: "Permohonan ad-hoc di luar pelan induk utama / laluan pantas (Fast-Track).",
-            indicator: "Permohonan baharu/segera di luar senarai perancangan induk asal yang memerlukan kelulusan khas.",
-            penerangan: "Permohonan luar jadual (ad-hoc) di luar pelan induk asal yang menuntut pelaksanaan segera tanpa perancangan awal yang menyeluruh.",
-            impak: "Risiko kesesakan proses kelulusan peruntukan di peringkat Agensi Pusat (MoF / KE) serta tekanan tempoh penyiapan fizikal.",
-            mitigasi: "Tubuhkan Pasukan Petugas Khas (Task Force), mohon pengecualian prosedur perolehan/PBT yang dibenarkan, dan guna kaedah binaan pantas (IBS).",
-            lcc: "Peningkatan kos pematuhan pantas dan risiko keperluan penyelarasan semula peruntukan penyelenggaraan (OpEx) pada fasa operasi."
-          },
-          MERAH: null
-        }
+  {
+    "code": "D1",
+    "title": "Mandat Strategik & Keutamaan Dasar",
+    "maxScore": 10,
+    "criticalNote": "Wajaran Dasar & Tadbir Urus (10 Markah)",
+    "options": {
+      "HIJAU": {
+        "score": 10,
+        "label": "Keutamaan Kerajaan Negeri / Rancangan Induk Agensi / Arahan Kabinet.",
+        "indicator": "Semak dokumen dasar projek: tersenarai rasmi dalam Rancangan Malaysia (RMK), Pelan Induk Agensi, atau Minit Jemaah Menteri.",
+        "penerangan": "Projek selari dengan perancangan pembangunan jangka panjang Kerajaan (RMK) atau mendapat mandat terus Jemaah Menteri dengan siling peruntukan terancang.",
+        "impak": "TIPIKAL — Proses kelulusan peruntukan (MoF / KE) dan penyelarasan antara agensi berjalan lancar mengikut jadual asal.",
+        "mitigasi": "TIPIKAL — Kekalkan tadbir urus pemantauan projek sedia ada mengikut garis panduan Pengurusan Nilai.",
+        "lcc": "TIPIKAL — Bajet pembangunan (CapEx) dan operasi tahunan (OpEx) telah diunjurkan secara seimbang."
       },
-      {
-        code: "D2A",
-        title: "Geoteknikal (Kecerunan Tapak)",
-        maxScore: 10,
-        criticalNote: "Penilaian Kestabilan Cerun (10 Markah)",
-        options: {
-          HIJAU: {
-            score: 10,
-            label: "Cerun Kelas I & II (< 25°). Permukaan landai & stabil.",
-            indicator: "Profil ketinggian Google Earth Pro atau peta cerun JKR/JMG menunjukkan kecerunan purata di bawah 25°.",
-            penerangan: "Topografi tapak berada pada zon landai hingga beralun ringan (Kelas I <15° atau Kelas II 15°–25°) yang selamat untuk kerja tanah standard.",
-            impak: "TIPIKAL — Kerja tanah minimum dan tidak mengurangkan keluasan bersih tapak boleh guna secara ketara.",
-            mitigasi: "TIPIKAL — Penyediaan perparitan permukaan dan penanaman rumput penutup bumi standard.",
-            lcc: "TIPIKAL — Kos struktur penahan (CapEx) dan penyelenggaraan cerun (OpEx) pada tahap minimum."
-          },
-          KUNING: {
-            score: 5,
-            label: "Cerun Kelas III (25° – 35°). Memerlukan kerja perlindungan cerun.",
-            indicator: "Kecerunan ketara antara 25° hingga 35° pada sebahagian atau keseluruhan lot (masih lulus syarat <35° Fasa 1).",
-            penerangan: "Tapak melibatkan cerun kelas sederhana tinggi (25°–35°) yang memerlukan kerja pemotongan teres, tembok penahan, dan kawalan hakisan.",
-            impak: "Tambahan kos kerja-kerja perlindungan cerun dan pengurangan luas tapak bersih akibat keperluan jarak zon penampan cerun.",
-            mitigasi: "Sediakan jarak anjakan (setback) 1:1 daripada kaki/puncak cerun ke bangunan, lantik jurutera geoteknikal untuk kajian cerun dan sistem saliran berteres.",
-            lcc: "Peningkatan CapEx (+15% hingga +25%) untuk struktur penahan (retaining wall / soil nailing) serta OpEx berkala bagi pemeriksaan cerun."
-          },
-          MERAH: null
-        }
+      "KUNING": {
+        "score": 5,
+        "label": "Permohonan ad-hoc di luar pelan induk utama / laluan pantas (Fast-Track).",
+        "indicator": "Permohonan baharu/segera di luar senarai perancangan induk asal yang memerlukan kelulusan khas.",
+        "penerangan": "Permohonan luar jadual (ad-hoc) di luar pelan induk asal yang menuntut pelaksanaan segera tanpa perancangan awal yang menyeluruh.",
+        "impak": "Risiko kesesakan proses kelulusan peruntukan di peringkat Agensi Pusat (MoF / KE) serta tekanan tempoh penyiapan fizikal.",
+        "mitigasi": "Tubuhkan Pasukan Petugas Khas (Task Force), mohon pengecualian prosedur perolehan/PBT yang dibenarkan, dan guna kaedah binaan pantas (IBS).",
+        "lcc": "Peningkatan kos pematuhan pantas dan risiko keperluan penyelarasan semula peruntukan penyelenggaraan (OpEx) pada fasa operasi."
       },
-      {
-        code: "D2B",
-        title: "Geoteknikal (Jenis & Kekuatan Tanah)",
-        maxScore: 15,
-        criticalNote: "Wajaran Kritikal — Kos Asas & Cerucuk (15 Markah)",
-        options: {
-          HIJAU: {
-            score: 15,
-            label: "Tanah keras & stabil (laterit/batuan kukuh). Tiada kawasan berpaya.",
-            indicator: "Semakan portal MyGeoMap JMG & lawatan tapak mengesahkan tanah keras berumput biasa tanpa lumpur lembut atau batu hampar.",
-            penerangan: "Keseluruhan tapak terdiri daripada profil tanah yang keras, kering, dan mempunyai keupayaan galas (bearing capacity) yang tinggi.",
-            impak: "TIPIKAL — Kos kerja asas rendah, tempoh pembinaan optimum, dan kaedah pembinaan konvensional.",
-            mitigasi: "TIPIKAL — Ujian penyiasatan tanah (SI) standard mengikut garis panduan JKR.",
-            lcc: "TIPIKAL — Perbelanjaan asas (CapEx) dan penyelenggaraan struktur bawah tanah (OpEx) adalah optimum."
-          },
-          KUNING: {
-            score: 8,
-            label: "Separuh tanah stabil, sebahagian berpaya lembut atau berbatu (< 50%).",
-            indicator: "Wujud tumbuhan air (nipah/rumbia), tanah lembut tenggelam dipijak, atau bongkah batu besar timbul pada kurang separuh kawasan.",
-            penerangan: "Sebahagian kawasan tapak mempunyai lapisan tanah lembut (aluvium/organik) atau permukaan berbatu yang memerlukan rawatan tanah setempat.",
-            impak: "Kos pembinaan meningkat berbanding tipikal, tempoh kerja tanah lebih panjang, dan memerlukan sistem asas lebih kompleks.",
-            mitigasi: "Laksanakan ujian SI terperinci (Borehole / Vane Shear), guna kaedah Semi-Complex Ground Treatment (gantian tanah / geotekstil) dan zonkan bangunan utama di bahagian tanah keras.",
-            lcc: "Peningkatan CapEx (+20%) untuk perunding pakar geoteknikal & cerucuk lebih dalam, serta OpEx sederhana bagi pemantauan mendapan."
-          },
-          MERAH: {
-            score: 2,
-            label: "Hampir keseluruhan tapak berpaya lembut / tanah organik dalam (> 50%).",
-            indicator: "Majoriti kawasan tapak berlumpur lembut, tanah gambut/paya pesisir, atau batuan hampar yang luas (bebas sisa toksik).",
-            penerangan: "Profil tanah lemah secara menyeluruh dengan risiko mendapan berterusan (consolidation settlement) jangka panjang yang tinggi.",
-            impak: "Lonjakan kos pembinaan ekstrem, kelewatan masa pemampatan tanah berbulan-bulan, dan risiko tinggi kerja luar jangka (unforeseen circumstances).",
-            mitigasi: "Wajibkan Complex Ground Treatment (Preloading & Vertical Drains - PVD, stone columns, atau papak gantung piling) serta ujian makmal geoteknikal mendalam.",
-            lcc: "CapEx melonjak +50% ke atas untuk rawatan bumi; OpEx jangka panjang tinggi bagi pembaikan keretakan struktur dan jalan mendap."
-          }
-        }
+      "MERAH": null
+    }
+  },
+  {
+    "code": "D2A",
+    "title": "Geoteknikal (Kecerunan Tapak)",
+    "maxScore": 10,
+    "criticalNote": "Penilaian Kestabilan Cerun (10 Markah)",
+    "options": {
+      "HIJAU": {
+        "score": 10,
+        "label": "Cerun Kelas I & II (< 25°). Permukaan landai & stabil.",
+        "indicator": "Profil ketinggian Google Earth Pro atau peta cerun JKR/JMG menunjukkan kecerunan purata di bawah 25°.",
+        "penerangan": "Topografi tapak berada pada zon landai hingga beralun ringan (Kelas I <15° atau Kelas II 15°–25°) yang selamat untuk kerja tanah standard.",
+        "impak": "TIPIKAL — Kerja tanah minimum dan tidak mengurangkan keluasan bersih tapak boleh guna secara ketara.",
+        "mitigasi": "TIPIKAL — Penyediaan perparitan permukaan dan penanaman rumput penutup bumi standard.",
+        "lcc": "TIPIKAL — Kos struktur penahan (CapEx) dan penyelenggaraan cerun (OpEx) pada tahap minimum."
       },
-      {
-        code: "D2C",
-        title: "Geoteknikal (Topografi & Saliran Permukaan)",
-        maxScore: 10,
-        criticalNote: "Penilaian Kerja Tanah Cut & Fill (10 Markah)",
-        options: {
-          HIJAU: {
-            score: 10,
-            label: "Rata sepenuhnya & bebas takungan air.",
-            indicator: "Imej satelit dan lawatan tapak menunjukkan permukaan rata seperti padang tanpa kolam takungan atau bukit kecil.",
-            penerangan: "Topografi tapak rata secara semula jadi dengan aliran saliran permukaan yang baik ke parit awam sedia ada.",
-            impak: "TIPIKAL — Kerja merata tanah minimum tanpa keperluan mengimport atau membuang tanah keluar dari tapak.",
-            mitigasi: "TIPIKAL — Reka bentuk sistem perparitan monsun perimeter standard.",
-            lcc: "TIPIKAL — Kos kerja tanah (CapEx) dan penyelenggaraan saliran (OpEx) terkawal."
-          },
-          KUNING: {
-            score: 5,
-            label: "Kurang daripada separuh (< 50%) berbukit kecil atau bertakung air.",
-            indicator: "Anggaran pecahan melalui imej satelit/tapak menunjukkan sebahagian kecil lot mempunyai bukit rendah atau lekukan bertakung air.",
-            penerangan: "Kombinasi kawasan rata dan sedikit kawasan berbukit/bertakung yang mewujudkan zon peralihan jenis tanah (transition zone).",
-            impak: "Risiko Mendapan Pembezaan (Differential Settlement) sekiranya bangunan dibina merentasi zon tanah asal dan zon tanah tambak.",
-            mitigasi: "Seimbangkan kerja potong dan tambak (Cut & Fill) secara dalaman, pasang saliran bawah tanah (sub-soil drainage), dan guna sendi pengembangan (expansion joints).",
-            lcc: "CapEx meningkat (+15% hingga +20%) bagi cerucuk berbeza (differential piling); OpEx sederhana bagi pemeriksaan sendi bangunan & turapan."
-          },
-          MERAH: {
-            score: 2,
-            label: "Lebih daripada separuh (> 50%) berbukit tinggi atau berpaya/bertakung.",
-            indicator: "Majoriti keluasan lot terdiri daripada bukit curam yang diselangi kawasan takungan air mendalam.",
-            penerangan: "Kecacatan topografi serampang dua mata yang menuntut pemotongan bukit besar-besaran, penambakan luas, dan kawalan air aktif.",
-            impak: "Kelewatan jadual pra-pembinaan akibat kebergantungan cuaca serta ancaman kegagalan cerun dan hakisan lodak ekstrem.",
-            mitigasi: "Pembinaan dinding penahan konkrit berskala besar, penggantian tanah terkawal, sistem perparitan gergasi, dan pemasangan sensor pergerakan cerun (inclinometer).",
-            lcc: "CapEx melambung untuk kerja sivil berat; OpEx berterusan seumur hidup bagi penyelenggaraan pam air aktif dan pembaikan mendapan."
-          }
-        }
+      "KUNING": {
+        "score": 5,
+        "label": "Cerun Kelas III (25° – 35°). Memerlukan kerja perlindungan cerun.",
+        "indicator": "Kecerunan ketara antara 25° hingga 35° pada sebahagian atau keseluruhan lot (masih lulus syarat <35° Fasa 1).",
+        "penerangan": "Tapak melibatkan cerun kelas sederhana tinggi (25°–35°) yang memerlukan kerja pemotongan teres, tembok penahan, dan kawalan hakisan.",
+        "impak": "Tambahan kos kerja-kerja perlindungan cerun dan pengurangan luas tapak bersih akibat keperluan jarak zon penampan cerun.",
+        "mitigasi": "Sediakan jarak anjakan (setback) 1:1 daripada kaki/puncak cerun ke bangunan, lantik jurutera geoteknikal untuk kajian cerun dan sistem saliran berteres.",
+        "lcc": "Peningkatan CapEx (+15% hingga +25%) untuk struktur penahan (retaining wall / soil nailing) serta OpEx berkala bagi pemeriksaan cerun."
       },
-      {
-        code: "D2D",
-        title: "Risiko Banjir & Aras Platform",
-        maxScore: 10,
-        criticalNote: "Ketahanan Bencana & Iklim (10 Markah)",
-        options: {
-          HIJAU: {
-            score: 10,
-            label: "Bebas Banjir (Tiada rekod sejarah banjir atau takungan monsun).",
-            indicator: "Semakan portal Public InfoBanjir (JPS) dan kesan fizikal pada pokok/tiang mengesahkan tapak bebas banjir.",
-            penerangan: "Aras tanah sedia ada berada jauh di atas paras banjir sejarah tertinggi kawasan setempat.",
-            impak: "TIPIKAL — Tidak memerlukan penambakan aras platform khas atau struktur tebatan banjir tambahan.",
-            mitigasi: "TIPIKAL — Sistem saliran mesra alam (MSMA) standard.",
-            lcc: "TIPIKAL — Tiada premium kos kalis banjir pada fasa pembinaan mahupun operasi."
-          },
-          KUNING: {
-            score: 5,
-            label: "Banjir Bermusim / Banjir Kilat Ringan (< 1.0 meter).",
-            indicator: "Rekod banjir kilat bermusim paras buku lali hingga lutut semasa hujan lebat luar biasa.",
-            penerangan: "Tapak terdedah kepada limpahan air permukaan bermusim yang memerlukan peninggian aras lantai (platform level).",
-            impak: "Peningkatan kos kerja tanah tambakan dan keperluan menaik taraf sistem saliran keluar ke sungai/parit utama.",
-            mitigasi: "Tinggikan aras platform bangunan melebihi aras banjir 100 ARI JPS, bina kolam tadahan (OSD/RTB), dan tempatkan bilik M&E kritikal di aras tinggi.",
-            lcc: "CapEx meningkat (+10% hingga +20%) untuk kerja tambakan & saliran; OpEx sederhana bagi pembersihan kelodak kolam tadahan."
-          },
-          MERAH: {
-            score: 2,
-            label: "Kawasan Tadahan Banjir Kerap / Dalam (1.0 meter – 3.0 meter).",
-            indicator: "Tapak kerap ditenggelami banjir setiap musim tengkujuh pada kedalaman ketara (masih di bawah had mutlak >3.0m).",
-            penerangan: "Lokasi berisiko tinggi dinaiki air setiap tahun yang menuntut reka bentuk kalis banjir menyeluruh dan perlindungan aset.",
-            impak: "Risiko kerosakan perkakasan ICT/elektrik, gangguan operasi perkhidmatan awam semasa monsun, dan kos pembinaan tinggi.",
-            mitigasi: "Guna reka bentuk bangunan bertiang (stilt architecture), benteng penahan banjir (bund), rumah pam automatik, serta pelan kontingensi pemindahan.",
-            lcc: "CapEx dan OpEx meningkat tinggi bagi penyelenggaraan pam banjir kekal, insurans aset, dan pemulihan pasca-monsun."
-          }
-        }
+      "MERAH": null
+    }
+  },
+  {
+    "code": "D2B",
+    "title": "Geoteknikal (Jenis & Kekuatan Tanah)",
+    "maxScore": 15,
+    "criticalNote": "Wajaran Kritikal — Kos Asas & Cerucuk (15 Markah)",
+    "options": {
+      "HIJAU": {
+        "score": 15,
+        "label": "Tanah keras & stabil (laterit/batuan kukuh). Tiada kawasan berpaya.",
+        "indicator": "Semakan portal MyGeoMap JMG & lawatan tapak mengesahkan tanah keras berumput biasa tanpa lumpur lembut atau batu hampar.",
+        "penerangan": "Keseluruhan tapak terdiri daripada profil tanah yang keras, kering, dan mempunyai keupayaan galas (bearing capacity) yang tinggi.",
+        "impak": "TIPIKAL — Kos kerja asas rendah, tempoh pembinaan optimum, dan kaedah pembinaan konvensional.",
+        "mitigasi": "TIPIKAL — Ujian penyiasatan tanah (SI) standard mengikut garis panduan JKR.",
+        "lcc": "TIPIKAL — Perbelanjaan asas (CapEx) dan penyelenggaraan struktur bawah tanah (OpEx) adalah optimum."
       },
-      {
-        code: "D3A",
-        title: "Pemilikan Tapak & Bebanan Fizikal",
-        maxScore: 15,
-        criticalNote: "Wajaran Kritikal — Risiko Masa & Perundangan (15 Markah)",
-        options: {
-          HIJAU: {
-            score: 15,
-            label: "100% Hak Milik Kerajaan (PTP / Negeri). Tapak kosong bebas bebanan.",
-            indicator: "Sijil Carian Rasmi Pejabat Tanah mengesahkan milik PTP/Kerajaan dan lawatan tapak mendapati tanah kosong sepenuhnya.",
-            penerangan: "Tapak sedia untuk diserahkan kepada kontraktor serta-merta tanpa sebarang urusan pengambilan tanah atau pengosongan.",
-            impak: "TIPIKAL — Sifar kos pampasan tanah dan sifar kelewatan perundangan sebelum kerja tapak dimulakan.",
-            mitigasi: "TIPIKAL — Pemasangan papan tanda hak milik Kerajaan dan pagar keselamatan tapak segera.",
-            lcc: "TIPIKAL — Tiada kos pengosongan luar jangka atau tuntutan lanjutan masa (EOT) kontraktor."
-          },
-          KUNING: {
-            score: 8,
-            label: "Milik Kerajaan dengan bebanan ringan (kebun kecil) ATAU tanah swasta dalam proses akhir (bajet APT lulus).",
-            indicator: "Terdapat tanaman kontan/struktur sementara tidak kekal dengan pelan pengosongan, atau proses pindah milik berdana sedang berjalan.",
-            penerangan: "Tapak mempunyai bebanan pentadbiran ringan atau pencerobohan kecil yang mempunyai pelan penyelesaian dan jaminan peruntukan.",
-            impak: "Risiko kelewatan jadual beberapa bulan bagi urusan notis pengosongan, warta pemberimilikan, atau bayaran sagu hati.",
-            mitigasi: "Sediakan jadual pengosongan tapak sebelum surat setuju terima (SST) dikeluarkan dan peruntukkan kos operasi pembersihan/ex-gratia.",
-            lcc: "CapEx merangkumi bayaran sagu hati/pengosongan terkawal tanpa menjejaskan bajet fizikal bangunan."
-          },
-          MERAH: {
-            score: 2,
-            label: "Pengambilan Tanah Kompleks (berbilang penama / tanah adat Sabah & Sarawak) / pencerobohan luas.",
-            indicator: "Peruntukan APT ada tetapi melibatkan pertikaian pusaka berbilang penama, proses tanah adat NCR, atau ladang haram berskala besar.",
-            penerangan: "Urusan pewartaan, perbicaraan nilai pampasan, dan pengosongan fizikal berisiko berlarutan melebihi 12 hingga 24 bulan.",
-            impak: "Kelewatan kritikal penyerahan tapak yang boleh mencetuskan tuntutan kerugian kontraktor (Loss & Expense) dan kenaikan harga bahan (VOP).",
-            mitigasi: "Selesaikan sepenuhnya pewartaan di bawah Akta Pengambilan Tanah 1960 dan pengosongan fizikal sebelum tender pembinaan diiklankan.",
-            lcc: "Peningkatan ketara CapEx akibat rayuan pampasan mahkamah dan inflasi kos pembinaan sepanjang tempoh tertangguh."
-          }
-        }
+      "KUNING": {
+        "score": 8,
+        "label": "Separuh tanah stabil, sebahagian berpaya lembut atau berbatu (< 50%).",
+        "indicator": "Wujud tumbuhan air (nipah/rumbia), tanah lembut tenggelam dipijak, atau bongkah batu besar timbul pada kurang separuh kawasan.",
+        "penerangan": "Sebahagian kawasan tapak mempunyai lapisan tanah lembut (aluvium/organik) atau permukaan berbatu yang memerlukan rawatan tanah setempat.",
+        "impak": "Kos pembinaan meningkat berbanding tipikal, tempoh kerja tanah lebih panjang, dan memerlukan sistem asas lebih kompleks.",
+        "mitigasi": "Laksanakan ujian SI terperinci (Borehole / Vane Shear), guna kaedah Semi-Complex Ground Treatment (gantian tanah / geotekstil) dan zonkan bangunan utama di bahagian tanah keras.",
+        "lcc": "Peningkatan CapEx (+20%) untuk perunding pakar geoteknikal & cerucuk lebih dalam, serta OpEx sederhana bagi pemantauan mendapan."
       },
-      {
-        code: "D3B",
-        title: "Zon Penampan, Kawasan Sensitif Alam Sekitar (KSAS) & Pantai",
-        maxScore: 10,
-        criticalNote: "Pematuhan Alam Sekitar & JAS (10 Markah)",
-        options: {
-          HIJAU: {
-            score: 10,
-            label: "Patuh sepenuhnya anjakan KSAS (> 400m) & jauh dari zon pesisir pantai.",
-            indicator: "Ukuran di portal i-Plan PLANMalaysia & Google Maps menunjukkan jarak selesa melebihi 400m dari hutan simpan, sungai utama, atau pantai.",
-            penerangan: "Tapak berada di zon pembangunan biasa tanpa kekangan alam sekitar sensitif atau keperluan laporan EIA khas.",
-            impak: "TIPIKAL — Proses kelulusan Kebenaran Merancang (KM) dan pelan bangunan mengikut tempoh piagam standard.",
-            mitigasi: "TIPIKAL — Pematuhan kawalan kelodak dan hakisan (ESCP) standard semasa pembinaan.",
-            lcc: "TIPIKAL — Tiada kos rawatan efluen khas atau struktur perlindungan marin."
-          },
-          KUNING: {
-            score: 5,
-            label: "Berhampiran sumber air / KSAS Tahap 3 (jarak 150m – 400m) dengan pematuhan bersyarat.",
-            indicator: "Terletak dalam radius 150m hingga 400m dari sungai, tasik, atau zon penampan kawalan alam sekitar.",
-            penerangan: "Pembangunan dibenarkan dengan syarat teknikal tambahan daripada JAS, JPS, dan PBT bagi melindungi kualiti sumber air.",
-            impak: "Keperluan penyediaan zon penampan hijau dalaman dan sistem perangkap minyak/kelodak yang lebih ketat.",
-            mitigasi: "Sesuaikan susun atur bangunan mengikut syarat teknikal JAS/JPS serta laksanakan pemantauan kualiti air larian permukaan.",
-            lcc: "Peningkatan sederhana CapEx dan OpEx bagi penyelenggaraan sistem rawatan air kumbahan dan penampan hijau."
-          },
-          MERAH: {
-            score: 2,
-            label: "KSAS Tahap 2 / Zon anjakan pesisir pantai (400m – 1.0km) yang memerlukan EIA & perlindungan ombak.",
-            indicator: "Berada dalam zon kawalan pesisir pantai atau bersempadan ekosistem sensitif yang mewajibkan ulasan pelbagai agensi teknikal.",
-            penerangan: "Memerlukan kelulusan Laporan EIA dan ulasan bersepadu (PLANMalaysia, JPS, JAS, Jabatan Laut, Jabatan Perhutanan).",
-            impak: "Tempoh kelulusan pra-pembinaan yang panjang serta keperluan reka bentuk struktur tahan hakisan/garam marin.",
-            mitigasi: "Lantik perunding EIA bertauliah lebih awal, guna bahan binaan tahan kakisan marin, dan bina struktur penampan hakisan.",
-            lcc: "Peningkatan tinggi CapEx (Marine Protection & EIA) serta OpEx audit pematuhan alam sekitar sepanjang hayat bangunan."
-          }
-        }
-      },
-      {
-        code: "D4A",
-        title: "Lokasi, Kapasiti Trafik & Akses Kecemasan",
-        maxScore: 10,
-        criticalNote: "Ketersampaian & Logistik (10 Markah)",
-        options: {
-          HIJAU: {
-            score: 10,
-            label: "Jalan berturap sedia ada (< 0.1 km), laluan luas untuk Bomba & bebas banjir.",
-            indicator: "Kenderaan boleh terus masuk dari jalan utama berturap dua hala (<100m) dengan ruang pusingan jentera Bomba yang mencukupi.",
-            penerangan: "Akses jalan utama sedia ada berkapasiti tinggi, dekat dengan rangkaian pengangkutan awam, dan tidak terputus semasa hujan lebat.",
-            impak: "TIPIKAL — Tiada keperluan membina jalan penghubung luar atau jambatan baharu.",
-            mitigasi: "TIPIKAL — Penyediaan persimpangan masuk-keluar piawaian JKR/PBT.",
-            lcc: "TIPIKAL — Sifar kos pembinaan jalan luar tapak dan penyelenggaraan jalan persendirian."
-          },
-          KUNING: {
-            score: 5,
-            label: "Memerlukan kerja naik taraf jalan sedia ada / laluan akses terhad (0.1 km – 1.0 km).",
-            indicator: "Jalan masuk sedia ada sempit (satu lorong / jalan kampung berturap nipis) yang perlu dilebarkan untuk laluan jentera berat dan Bomba.",
-            penerangan: "Terdapat rizab jalan sah, namun struktur jalan sedia ada tidak menampung beban trafik projek dan piawaian keselamatan Bomba.",
-            impak: "Tambahan skop kerja infrastruktur luar (external works) untuk pelebaran jalan, lampu jalan, dan perparitan bahu jalan.",
-            mitigasi: "Masukkan skop kerja menaik taraf jalan dan persimpangan ke dalam anggaran bajet projek serta selaraskan penyerahan jalan kepada JKR/PBT.",
-            lcc: "CapEx meningkat bagi kerja turapan dan pengalihan utiliti tepi jalan; OpEx rendah jika diserahkan kepada pihak berkuasa tempatan."
-          },
-          MERAH: {
-            score: 2,
-            label: "Laluan tidak berturap / jauh (1.0 km – 2.0 km) / perlu jambatan baharu atau terputus banjir.",
-            indicator: "Rizab jalan sah wujud dalam had 2.0 km, tetapi keadaan fizikal berbatu/tanah merah, merentasi sungai, atau tenggelam ketika banjir.",
-            penerangan: "Memerlukan pembinaan jalan akses baharu yang panjang, struktur jambatan/pembetung kekotak, atau laluan alternatif kalis banjir.",
-            impak: "Lonjakan besar kos infrastruktur luar sebelum jentera pembinaan bangunan utama dapat memasuki tapak.",
-            mitigasi: "Peruntukkan bajet berasingan bagi pembinaan jalan masuk dan jambatan pada fasa awal kontrak (Enabling Works).",
-            lcc: "CapEx dan OpEx meningkat ketara untuk pembinaan serta penyelenggaraan jangka panjang jalan akses dan jambatan."
-          }
-        }
-      },
-      {
-        code: "D4B",
-        title: "Kecekapan Saiz & Skala Peluasan Masa Hadapan",
-        maxScore: 5,
-        criticalNote: "Fleksibiliti Susun Atur (5 Markah)",
-        options: {
-          HIJAU: {
-            score: 5,
-            label: "Keluasan & bentuk lot optimum; mempunyai rizab tanah untuk peluasan Fasa 2.",
-            indicator: "Bentuk lot sekata (segi empat) dan masih berbaki 30%–40% ruang kosong selepas susun atur blok utama dan parkir.",
-            penerangan: "Saiz tanah menyokong reka bentuk mendatar (low-rise) yang menjimatkan serta menyediakan rizab peluasan fasiliti pada masa hadapan.",
-            impak: "TIPIKAL — Boleh menggunakan pelan piawai (standard design) JKR dengan kos pembinaan yang paling ekonomik.",
-            mitigasi: "TIPIKAL — Zonkan rizab tanah Fasa 2 sebagai kawasan hijau atau parkir terbuka sementara.",
-            lcc: "TIPIKAL — Kos struktur dan penyelenggaraan mekanikal (lif/pam) adalah paling rendah."
-          },
-          KUNING: {
-            score: 3,
-            label: "Keluasan terhad; memerlukan binaan bertingkat padat tanpa rizab peluasan.",
-            indicator: "Lot muat untuk keperluan semasa melalui susunan bangunan bertingkat padat tanpa ruang tambahan untuk Fasa 2.",
-            penerangan: "Kekangan keluasan memaksa penggunaan guna tanah secara intensif dan menegak bagi mematuhi nisbah plot serta syarat parkir PBT.",
-            impak: "Pertambahan kos struktur bertingkat dan keperluan sistem M&E (lif dan pam penggalak) yang lebih tinggi.",
-            mitigasi: "Optimumkan reka bentuk bangunan bertingkat bersepadu serta susun atur parkir berlapis atau podium.",
-            lcc: "CapEx dan OpEx meningkat sederhana akibat penyelenggaraan lif, sistem pencegah kebakaran bertingkat, dan M&E."
-          },
-          MERAH: {
-            score: 1,
-            label: "Bentuk tanah tirus/sempit (patuh anjakan minimum) yang menuntut reka bentuk khas (Custom High-Rise).",
-            indicator: "Lot berbentuk segi tiga tajam atau memanjang sempit yang menyukarkan susunan blok piawai dan laluan pusingan Bomba.",
-            penerangan: "Geometri tapak yang mencabar memaksa reka bentuk seni bina khusus (custom design), bangunan tinggi, atau parkir bawah tanah.",
-            impak: "Tempoh reka bentuk lebih lama, kos struktur dan M&E per meter persegi yang tinggi, serta tiada ruang peluasan masa depan.",
-            mitigasi: "Lantik perunding reka bentuk khusus dan semak semula keperluan ruang (SOA) agar selari dengan had fizikal tapak.",
-            lcc: "CapEx dan OpEx tinggi sepanjang hayat fasiliti bagi penyelenggaraan sistem bangunan tinggi (high-rise M&E)."
-          }
-        }
-      },
-      {
-        code: "D4C",
-        title: "Utiliti Asas & Ketersambungan Digital",
-        maxScore: 5,
-        criticalNote: "Kesediaan Infrastruktur Bekalan (5 Markah)",
-        options: {
-          HIJAU: {
-            score: 5,
-            label: "Semua utiliti (elektrik, air, fiber optik) tersedia dalam lingkungan < 500 meter.",
-            indicator: "Tiang/pencawang TNB, paip air utama, dan rangkaian 4G/5G/fiber optik berada bersebelahan atau dalam jarak 500m dari tapak.",
-            penerangan: "Punca bekalan utiliti utama berkapasiti mencukupi berada terus di sempadan atau jarak sangat dekat dengan tapak.",
-            impak: "TIPIKAL — Penyambungan utiliti pantas dengan caj sambungan standard yang minimum.",
-            mitigasi: "TIPIKAL — Kemukakan permohonan bekalan awal kepada TNB, operator air, dan penyedia telekomunikasi.",
-            lcc: "TIPIKAL — Kos sambungan awal (CapEx) dan bil operasi utiliti (OpEx) pada kadar komersial biasa."
-          },
-          KUNING: {
-            score: 3,
-            label: "Jarak punca utiliti antara 500 meter hingga 1.0 kilometer dari tapak.",
-            indicator: "Ukuran jarak di Google Maps ke pencawang TNB atau paip air utama terdekat adalah antara 500m hingga 1.0km.",
-            penerangan: "Memerlukan kerja menarik kabel voltan rendah/tinggi, penyambungan paip utama, dan pembinaan Pencawang Elektrik (PE) dalaman.",
-            impak: "Peningkatan kos infrastruktur penyambungan luar dan keperluan penyediaan tapak PE di dalam kawasan projek.",
-            mitigasi: "Sediakan peruntukan tambahan bagi Caj Sambungan Modal (Capital Contribution) TNB/SPAN dan penarikan kabel gentian optik.",
-            lcc: "CapEx meningkat bagi kos penyambungan utiliti awal; OpEx kekal pada kadar tarif utiliti biasa."
-          },
-          MERAH: {
-            score: 1,
-            label: "Jarak utiliti 1.0 km – 2.0 km (caj sambungan tinggi) ATAU > 2.0 km dengan sistem Off-Grid terancang.",
-            indicator: "Punca bekalan berada pada radius 1.0km–2.0km atau kawasan pedalaman tanpa liputan fiber yang memerlukan penyelesaian luar grid.",
-            penerangan: "Menarik kabel fiber dan paip utama jarak jauh menuntut perbelanjaan besar atau memerlukan integrasi sistem kelestarian kendiri.",
-            impak: "Pengeluaran wang Kerajaan yang signifikan sebelum fungsi bangunan bermula sekiranya bergantung sepenuhnya kepada sambungan grid jauh.",
-            mitigasi: "Guna internet satelit berorbit rendah (LEO / Starlink Enterprise / VSAT), pasang Solar PV + bateri (BESS), serta sistem Telaga Tiub / SPAH industri.",
-            lcc: "Beralih daripada CapEx kabel jarak jauh kepada OpEx langganan satelit dan penyelenggaraan sistem solar/air kendiri."
-          }
-        }
+      "MERAH": {
+        "score": 2,
+        "label": "Hampir keseluruhan tapak berpaya lembut / tanah organik dalam (> 50%).",
+        "indicator": "Majoriti kawasan tapak berlumpur lembut, tanah gambut/paya pesisir, atau batuan hampar yang luas (bebas sisa toksik).",
+        "penerangan": "Profil tanah lemah secara menyeluruh dengan risiko mendapan berterusan (consolidation settlement) jangka panjang yang tinggi.",
+        "impak": "Lonjakan kos pembinaan ekstrem, kelewatan masa pemampatan tanah berbulan-bulan, dan risiko tinggi kerja luar jangka (unforeseen circumstances).",
+        "mitigasi": "Wajibkan Complex Ground Treatment (Preloading & Vertical Drains - PVD, stone columns, atau papak gantung piling) serta ujian makmal geoteknikal mendalam.",
+        "lcc": "CapEx melonjak +50% ke atas untuk rawatan bumi; OpEx jangka panjang tinggi bagi pembaikan keretakan struktur dan jalan mendap."
       }
-    ];
+    }
+  },
+  {
+    "code": "D2C",
+    "title": "Geoteknikal (Topografi & Saliran Permukaan)",
+    "maxScore": 10,
+    "criticalNote": "Penilaian Kerja Tanah Cut & Fill (10 Markah)",
+    "options": {
+      "HIJAU": {
+        "score": 10,
+        "label": "Rata sepenuhnya & bebas takungan air.",
+        "indicator": "Imej satelit dan lawatan tapak menunjukkan permukaan rata seperti padang tanpa kolam takungan atau bukit kecil.",
+        "penerangan": "Topografi tapak rata secara semula jadi dengan aliran saliran permukaan yang baik ke parit awam sedia ada.",
+        "impak": "TIPIKAL — Kerja merata tanah minimum tanpa keperluan mengimport atau membuang tanah keluar dari tapak.",
+        "mitigasi": "TIPIKAL — Reka bentuk sistem perparitan monsun perimeter standard.",
+        "lcc": "TIPIKAL — Kos kerja tanah (CapEx) dan penyelenggaraan saliran (OpEx) terkawal."
+      },
+      "KUNING": {
+        "score": 5,
+        "label": "Kurang daripada separuh (< 50%) berbukit kecil atau bertakung air.",
+        "indicator": "Anggaran pecahan melalui imej satelit/tapak menunjukkan sebahagian kecil lot mempunyai bukit rendah atau lekukan bertakung air.",
+        "penerangan": "Kombinasi kawasan rata dan sedikit kawasan berbukit/bertakung yang mewujudkan zon peralihan jenis tanah (transition zone).",
+        "impak": "Risiko Mendapan Pembezaan (Differential Settlement) sekiranya bangunan dibina merentasi zon tanah asal dan zon tanah tambak.",
+        "mitigasi": "Seimbangkan kerja potong dan tambak (Cut & Fill) secara dalaman, pasang saliran bawah tanah (sub-soil drainage), dan guna sendi pengembangan (expansion joints).",
+        "lcc": "CapEx meningkat (+15% hingga +20%) bagi cerucuk berbeza (differential piling); OpEx sederhana bagi pemeriksaan sendi bangunan & turapan."
+      },
+      "MERAH": {
+        "score": 2,
+        "label": "Lebih daripada separuh (> 50%) berbukit tinggi atau berpaya/bertakung.",
+        "indicator": "Majoriti keluasan lot terdiri daripada bukit curam yang diselangi kawasan takungan air mendalam.",
+        "penerangan": "Kecacatan topografi serampang dua mata yang menuntut pemotongan bukit besar-besaran, penambakan luas, dan kawalan air aktif.",
+        "impak": "Kelewatan jadual pra-pembinaan akibat kebergantungan cuaca serta ancaman kegagalan cerun dan hakisan lodak ekstrem.",
+        "mitigasi": "Pembinaan dinding penahan konkrit berskala besar, penggantian tanah terkawal, sistem perparitan gergasi, dan pemasangan sensor pergerakan cerun (inclinometer).",
+        "lcc": "CapEx melambung untuk kerja sivil berat; OpEx berterusan seumur hidup bagi penyelenggaraan pam air aktif dan pembaikan mendapan."
+      }
+    }
+  },
+  {
+    "code": "D2D",
+    "title": "Risiko Banjir & Aras Platform",
+    "maxScore": 10,
+    "criticalNote": "Ketahanan Bencana & Iklim (10 Markah)",
+    "options": {
+      "HIJAU": {
+        "score": 10,
+        "label": "Bebas Banjir (Tiada rekod sejarah banjir atau takungan monsun).",
+        "indicator": "Semakan portal Public InfoBanjir (JPS) dan kesan fizikal pada pokok/tiang mengesahkan tapak bebas banjir.",
+        "penerangan": "Aras tanah sedia ada berada jauh di atas paras banjir sejarah tertinggi kawasan setempat.",
+        "impak": "TIPIKAL — Tidak memerlukan penambakan aras platform khas atau struktur tebatan banjir tambahan.",
+        "mitigasi": "TIPIKAL — Sistem saliran mesra alam (MSMA) standard.",
+        "lcc": "TIPIKAL — Tiada premium kos kalis banjir pada fasa pembinaan mahupun operasi."
+      },
+      "KUNING": {
+        "score": 5,
+        "label": "Banjir Bermusim / Banjir Kilat Ringan (< 1.0 meter).",
+        "indicator": "Rekod banjir kilat bermusim paras buku lali hingga lutut semasa hujan lebat luar biasa.",
+        "penerangan": "Tapak terdedah kepada limpahan air permukaan bermusim yang memerlukan peninggian aras lantai (platform level).",
+        "impak": "Peningkatan kos kerja tanah tambakan dan keperluan menaik taraf sistem saliran keluar ke sungai/parit utama.",
+        "mitigasi": "Tinggikan aras platform bangunan melebihi aras banjir 100 ARI JPS, bina kolam tadahan (OSD/RTB), dan tempatkan bilik M&E kritikal di aras tinggi.",
+        "lcc": "CapEx meningkat (+10% hingga +20%) untuk kerja tambakan & saliran; OpEx sederhana bagi pembersihan kelodak kolam tadahan."
+      },
+      "MERAH": {
+        "score": 2,
+        "label": "Kawasan Tadahan Banjir Kerap / Dalam (1.0 meter – 3.0 meter).",
+        "indicator": "Tapak kerap ditenggelami banjir setiap musim tengkujuh pada kedalaman ketara (masih di bawah had mutlak >3.0m).",
+        "penerangan": "Lokasi berisiko tinggi dinaiki air setiap tahun yang menuntut reka bentuk kalis banjir menyeluruh dan perlindungan aset.",
+        "impak": "Risiko kerosakan perkakasan ICT/elektrik, gangguan operasi perkhidmatan awam semasa monsun, dan kos pembinaan tinggi.",
+        "mitigasi": "Guna reka bentuk bangunan bertiang (stilt architecture), benteng penahan banjir (bund), rumah pam automatik, serta pelan kontingensi pemindahan.",
+        "lcc": "CapEx dan OpEx meningkat tinggi bagi penyelenggaraan pam banjir kekal, insurans aset, dan pemulihan pasca-monsun."
+      }
+    }
+  },
+  {
+    "code": "D3A",
+    "title": "Pemilikan Tapak & Bebanan Fizikal",
+    "maxScore": 15,
+    "criticalNote": "Wajaran Kritikal — Risiko Masa & Perundangan (15 Markah)",
+    "options": {
+      "HIJAU": {
+        "score": 15,
+        "label": "100% Hak Milik Kerajaan (PTP / Negeri). Tapak kosong bebas bebanan.",
+        "indicator": "Sijil Carian Rasmi Pejabat Tanah mengesahkan milik PTP/Kerajaan dan lawatan tapak mendapati tanah kosong sepenuhnya.",
+        "penerangan": "Tapak sedia untuk diserahkan kepada kontraktor serta-merta tanpa sebarang urusan pengambilan tanah atau pengosongan.",
+        "impak": "TIPIKAL — Sifar kos pampasan tanah dan sifar kelewatan perundangan sebelum kerja tapak dimulakan.",
+        "mitigasi": "TIPIKAL — Pemasangan papan tanda hak milik Kerajaan dan pagar keselamatan tapak segera.",
+        "lcc": "TIPIKAL — Tiada kos pengosongan luar jangka atau tuntutan lanjutan masa (EOT) kontraktor."
+      },
+      "KUNING": {
+        "score": 8,
+        "label": "Milik Kerajaan dengan bebanan ringan (kebun kecil) ATAU tanah swasta dalam proses akhir (bajet APT lulus).",
+        "indicator": "Terdapat tanaman kontan/struktur sementara tidak kekal dengan pelan pengosongan, atau proses pindah milik berdana sedang berjalan.",
+        "penerangan": "Tapak mempunyai bebanan pentadbiran ringan atau pencerobohan kecil yang mempunyai pelan penyelesaian dan jaminan peruntukan.",
+        "impak": "Risiko kelewatan jadual beberapa bulan bagi urusan notis pengosongan, warta pemberimilikan, atau bayaran sagu hati.",
+        "mitigasi": "Sediakan jadual pengosongan tapak sebelum surat setuju terima (SST) dikeluarkan dan peruntukkan kos operasi pembersihan/ex-gratia.",
+        "lcc": "CapEx merangkumi bayaran sagu hati/pengosongan terkawal tanpa menjejaskan bajet fizikal bangunan."
+      },
+      "MERAH": {
+        "score": 2,
+        "label": "Pengambilan Tanah Kompleks (berbilang penama / tanah adat Sabah & Sarawak) / pencerobohan luas.",
+        "indicator": "Peruntukan APT ada tetapi melibatkan pertikaian pusaka berbilang penama, proses tanah adat NCR, atau ladang haram berskala besar.",
+        "penerangan": "Urusan pewartaan, perbicaraan nilai pampasan, dan pengosongan fizikal berisiko berlarutan melebihi 12 hingga 24 bulan.",
+        "impak": "Kelewatan kritikal penyerahan tapak yang boleh mencetuskan tuntutan kerugian kontraktor (Loss & Expense) dan kenaikan harga bahan (VOP).",
+        "mitigasi": "Selesaikan sepenuhnya pewartaan di bawah Akta Pengambilan Tanah 1960 dan pengosongan fizikal sebelum tender pembinaan diiklankan.",
+        "lcc": "Peningkatan ketara CapEx akibat rayuan pampasan mahkamah dan inflasi kos pembinaan sepanjang tempoh tertangguh."
+      }
+    }
+  },
+  {
+    "code": "D3B",
+    "title": "Zon Penampan, Kawasan Sensitif Alam Sekitar (KSAS) & Pantai",
+    "maxScore": 10,
+    "criticalNote": "Pematuhan Alam Sekitar & JAS (10 Markah)",
+    "options": {
+      "HIJAU": {
+        "score": 10,
+        "label": "Patuh sepenuhnya anjakan KSAS (> 400m) & jauh dari zon pesisir pantai.",
+        "indicator": "Ukuran di portal i-Plan PLANMalaysia & Google Maps menunjukkan jarak selesa melebihi 400m dari hutan simpan, sungai utama, atau pantai.",
+        "penerangan": "Tapak berada di zon pembangunan biasa tanpa kekangan alam sekitar sensitif atau keperluan laporan EIA khas.",
+        "impak": "TIPIKAL — Proses kelulusan Kebenaran Merancang (KM) dan pelan bangunan mengikut tempoh piagam standard.",
+        "mitigasi": "TIPIKAL — Pematuhan kawalan kelodak dan hakisan (ESCP) standard semasa pembinaan.",
+        "lcc": "TIPIKAL — Tiada kos rawatan efluen khas atau struktur perlindungan marin."
+      },
+      "KUNING": {
+        "score": 5,
+        "label": "Berhampiran sumber air / KSAS Tahap 3 (jarak 150m – 400m) dengan pematuhan bersyarat.",
+        "indicator": "Terletak dalam radius 150m hingga 400m dari sungai, tasik, atau zon penampan kawalan alam sekitar.",
+        "penerangan": "Pembangunan dibenarkan dengan syarat teknikal tambahan daripada JAS, JPS, dan PBT bagi melindungi kualiti sumber air.",
+        "impak": "Keperluan penyediaan zon penampan hijau dalaman dan sistem perangkap minyak/kelodak yang lebih ketat.",
+        "mitigasi": "Sesuaikan susun atur bangunan mengikut syarat teknikal JAS/JPS serta laksanakan pemantauan kualiti air larian permukaan.",
+        "lcc": "Peningkatan sederhana CapEx dan OpEx bagi penyelenggaraan sistem rawatan air kumbahan dan penampan hijau."
+      },
+      "MERAH": {
+        "score": 2,
+        "label": "KSAS Tahap 2 / Zon anjakan pesisir pantai (400m – 1.0km) yang memerlukan EIA & perlindungan ombak.",
+        "indicator": "Berada dalam zon kawalan pesisir pantai atau bersempadan ekosistem sensitif yang mewajibkan ulasan pelbagai agensi teknikal.",
+        "penerangan": "Memerlukan kelulusan Laporan EIA dan ulasan bersepadu (PLANMalaysia, JPS, JAS, Jabatan Laut, Jabatan Perhutanan).",
+        "impak": "Tempoh kelulusan pra-pembinaan yang panjang serta keperluan reka bentuk struktur tahan hakisan/garam marin.",
+        "mitigasi": "Lantik perunding EIA bertauliah lebih awal, guna bahan binaan tahan kakisan marin, dan bina struktur penampan hakisan.",
+        "lcc": "Peningkatan tinggi CapEx (Marine Protection & EIA) serta OpEx audit pematuhan alam sekitar sepanjang hayat bangunan."
+      }
+    }
+  },
+  {
+    "code": "D4A",
+    "title": "Lokasi, Kapasiti Trafik & Akses Kecemasan",
+    "maxScore": 10,
+    "criticalNote": "Ketersampaian & Logistik (10 Markah)",
+    "options": {
+      "HIJAU": {
+        "score": 10,
+        "label": "Jalan berturap sedia ada (< 0.1 km), laluan luas untuk Bomba & bebas banjir.",
+        "indicator": "Kenderaan boleh terus masuk dari jalan utama berturap dua hala (<100m) dengan ruang pusingan jentera Bomba yang mencukupi.",
+        "penerangan": "Akses jalan utama sedia ada berkapasiti tinggi, dekat dengan rangkaian pengangkutan awam, dan tidak terputus semasa hujan lebat.",
+        "impak": "TIPIKAL — Tiada keperluan membina jalan penghubung luar atau jambatan baharu.",
+        "mitigasi": "TIPIKAL — Penyediaan persimpangan masuk-keluar piawaian JKR/PBT.",
+        "lcc": "TIPIKAL — Sifar kos pembinaan jalan luar tapak dan penyelenggaraan jalan persendirian."
+      },
+      "KUNING": {
+        "score": 5,
+        "label": "Memerlukan kerja naik taraf jalan sedia ada / laluan akses terhad (0.1 km – 1.0 km).",
+        "indicator": "Jalan masuk sedia ada sempit (satu lorong / jalan kampung berturap nipis) yang perlu dilebarkan untuk laluan jentera berat dan Bomba.",
+        "penerangan": "Terdapat rizab jalan sah, namun struktur jalan sedia ada tidak menampung beban trafik projek dan piawaian keselamatan Bomba.",
+        "impak": "Tambahan skop kerja infrastruktur luar (external works) untuk pelebaran jalan, lampu jalan, dan perparitan bahu jalan.",
+        "mitigasi": "Masukkan skop kerja menaik taraf jalan dan persimpangan ke dalam anggaran bajet projek serta selaraskan penyerahan jalan kepada JKR/PBT.",
+        "lcc": "CapEx meningkat bagi kerja turapan dan pengalihan utiliti tepi jalan; OpEx rendah jika diserahkan kepada pihak berkuasa tempatan."
+      },
+      "MERAH": {
+        "score": 2,
+        "label": "Laluan tidak berturap / jauh (1.0 km – 2.0 km) / perlu jambatan baharu atau terputus banjir.",
+        "indicator": "Rizab jalan sah wujud dalam had 2.0 km, tetapi keadaan fizikal berbatu/tanah merah, merentasi sungai, atau tenggelam ketika banjir.",
+        "penerangan": "Memerlukan pembinaan jalan akses baharu yang panjang, struktur jambatan/pembetung kekotak, atau laluan alternatif kalis banjir.",
+        "impak": "Lonjakan besar kos infrastruktur luar sebelum jentera pembinaan bangunan utama dapat memasuki tapak.",
+        "mitigasi": "Peruntukkan bajet berasingan bagi pembinaan jalan masuk dan jambatan pada fasa awal kontrak (Enabling Works).",
+        "lcc": "CapEx dan OpEx meningkat ketara untuk pembinaan serta penyelenggaraan jangka panjang jalan akses dan jambatan."
+      }
+    }
+  },
+  {
+    "code": "D4B",
+    "title": "Kecekapan Saiz & Skala Peluasan Masa Hadapan",
+    "maxScore": 5,
+    "criticalNote": "Fleksibiliti Susun Atur (5 Markah)",
+    "options": {
+      "HIJAU": {
+        "score": 5,
+        "label": "Keluasan & bentuk lot optimum; mempunyai rizab tanah untuk peluasan Fasa 2.",
+        "indicator": "Bentuk lot sekata (segi empat) dan masih berbaki 30%–40% ruang kosong selepas susun atur blok utama dan parkir.",
+        "penerangan": "Saiz tanah menyokong reka bentuk mendatar (low-rise) yang menjimatkan serta menyediakan rizab peluasan fasiliti pada masa hadapan.",
+        "impak": "TIPIKAL — Boleh menggunakan pelan piawai (standard design) JKR dengan kos pembinaan yang paling ekonomik.",
+        "mitigasi": "TIPIKAL — Zonkan rizab tanah Fasa 2 sebagai kawasan hijau atau parkir terbuka sementara.",
+        "lcc": "TIPIKAL — Kos struktur dan penyelenggaraan mekanikal (lif/pam) adalah paling rendah."
+      },
+      "KUNING": {
+        "score": 3,
+        "label": "Keluasan terhad; memerlukan binaan bertingkat padat tanpa rizab peluasan.",
+        "indicator": "Lot muat untuk keperluan semasa melalui susunan bangunan bertingkat padat tanpa ruang tambahan untuk Fasa 2.",
+        "penerangan": "Kekangan keluasan memaksa penggunaan guna tanah secara intensif dan menegak bagi mematuhi nisbah plot serta syarat parkir PBT.",
+        "impak": "Pertambahan kos struktur bertingkat dan keperluan sistem M&E (lif dan pam penggalak) yang lebih tinggi.",
+        "mitigasi": "Optimumkan reka bentuk bangunan bertingkat bersepadu serta susun atur parkir berlapis atau podium.",
+        "lcc": "CapEx dan OpEx meningkat sederhana akibat penyelenggaraan lif, sistem pencegah kebakaran bertingkat, dan M&E."
+      },
+      "MERAH": {
+        "score": 1,
+        "label": "Bentuk tanah tirus/sempit (patuh anjakan minimum) yang menuntut reka bentuk khas (Custom High-Rise).",
+        "indicator": "Lot berbentuk segi tiga tajam atau memanjang sempit yang menyukarkan susunan blok piawai dan laluan pusingan Bomba.",
+        "penerangan": "Geometri tapak yang mencabar memaksa reka bentuk seni bina khusus (custom design), bangunan tinggi, atau parkir bawah tanah.",
+        "impak": "Tempoh reka bentuk lebih lama, kos struktur dan M&E per meter persegi yang tinggi, serta tiada ruang peluasan masa depan.",
+        "mitigasi": "Lantik perunding reka bentuk khusus dan semak semula keperluan ruang (SOA) agar selari dengan had fizikal tapak.",
+        "lcc": "CapEx dan OpEx tinggi sepanjang hayat fasiliti bagi penyelenggaraan sistem bangunan tinggi (high-rise M&E)."
+      }
+    }
+  },
+  {
+    "code": "D4C",
+    "title": "Utiliti Asas & Ketersambungan Digital",
+    "maxScore": 5,
+    "criticalNote": "Kesediaan Infrastruktur Bekalan (5 Markah)",
+    "options": {
+      "HIJAU": {
+        "score": 5,
+        "label": "Semua utiliti (elektrik, air, fiber optik) tersedia dalam lingkungan < 500 meter.",
+        "indicator": "Tiang/pencawang TNB, paip air utama, dan rangkaian 4G/5G/fiber optik berada bersebelahan atau dalam jarak 500m dari tapak.",
+        "penerangan": "Punca bekalan utiliti utama berkapasiti mencukupi berada terus di sempadan atau jarak sangat dekat dengan tapak.",
+        "impak": "TIPIKAL — Penyambungan utiliti pantas dengan caj sambungan standard yang minimum.",
+        "mitigasi": "TIPIKAL — Kemukakan permohonan bekalan awal kepada TNB, operator air, dan penyedia telekomunikasi.",
+        "lcc": "TIPIKAL — Kos sambungan awal (CapEx) dan bil operasi utiliti (OpEx) pada kadar komersial biasa."
+      },
+      "KUNING": {
+        "score": 3,
+        "label": "Jarak punca utiliti antara 500 meter hingga 1.0 kilometer dari tapak.",
+        "indicator": "Ukuran jarak di Google Maps ke pencawang TNB atau paip air utama terdekat adalah antara 500m hingga 1.0km.",
+        "penerangan": "Memerlukan kerja menarik kabel voltan rendah/tinggi, penyambungan paip utama, dan pembinaan Pencawang Elektrik (PE) dalaman.",
+        "impak": "Peningkatan kos infrastruktur penyambungan luar dan keperluan penyediaan tapak PE di dalam kawasan projek.",
+        "mitigasi": "Sediakan peruntukan tambahan bagi Caj Sambungan Modal (Capital Contribution) TNB/SPAN dan penarikan kabel gentian optik.",
+        "lcc": "CapEx meningkat bagi kos penyambungan utiliti awal; OpEx kekal pada kadar tarif utiliti biasa."
+      },
+      "MERAH": {
+        "score": 1,
+        "label": "Jarak utiliti 1.0 km – 2.0 km (caj sambungan tinggi) ATAU > 2.0 km dengan sistem Off-Grid terancang.",
+        "indicator": "Punca bekalan berada pada radius 1.0km–2.0km atau kawasan pedalaman tanpa liputan fiber yang memerlukan penyelesaian luar grid.",
+        "penerangan": "Menarik kabel fiber dan paip utama jarak jauh menuntut perbelanjaan besar atau memerlukan integrasi sistem kelestarian kendiri.",
+        "impak": "Pengeluaran wang Kerajaan yang signifikan sebelum fungsi bangunan bermula sekiranya bergantung sepenuhnya kepada sambungan grid jauh.",
+        "mitigasi": "Guna internet satelit berorbit rendah (LEO / Starlink Enterprise / VSAT), pasang Solar PV + bateri (BESS), serta sistem Telaga Tiub / SPAH industri.",
+        "lcc": "Beralih daripada CapEx kabel jarak jauh kepada OpEx langganan satelit dan penyelenggaraan sistem solar/air kendiri."
+      }
+    }
+  }
+];
 
     // =========================================================================
     // 3. APPLICATION STATE & STORAGE MANAGEMENT
