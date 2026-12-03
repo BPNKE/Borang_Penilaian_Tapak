@@ -1,0 +1,2397 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistem Penilaian Tapak Strategik Kerajaan (Matriks Risiko &amp; LCC — Versi 2026)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            gov: {
+              navy: '#0F294A',
+              dark: '#091A32',
+              gold: '#D4AF37',
+              light: '#F8FAFC',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: #F1F5F9;
+      color: #0F172A;
+    }
+
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 8mm 10mm;
+      }
+
+      html, body {
+        background-color: #FFFFFF !important;
+        color: #000000 !important;
+        font-size: 8.5pt !important;
+        line-height: 1.35 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      main {
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      #executive-report-section {
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow: visible !important;
+      }
+
+      /* Ensure overflow containers do not break CSS pagination */
+      .print-overflow-visible {
+        overflow: visible !important;
+      }
+
+      /* Prevent any single topic panel or card group from splitting across pages */
+      .print-keep-together {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      /* Start major sections cleanly on a fresh page */
+      .print-page-break-before {
+        break-before: page !important;
+        page-break-before: always !important;
+      }
+
+      /* Force multi-column grids in print regardless of browser print viewport width */
+      .print-grid-3 {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+      }
+
+      .print-grid-2 {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+      }
+
+      .print-col-span-2 {
+        grid-column: span 2 / span 2 !important;
+      }
+
+      table {
+        width: 100% !important;
+        page-break-inside: auto !important;
+        border-collapse: collapse !important;
+      }
+
+      tr {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        page-break-after: auto !important;
+      }
+
+      thead {
+        display: table-header-group !important;
+      }
+    }
+
+    /* Styles applied temporarily during direct HTML-to-PDF generation */
+    .pdf-export-wrapper {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1060px;
+      background-color: #FFFFFF;
+      z-index: 45;
+      pointer-events: none;
+    }
+
+    .pdf-export-mode {
+      width: 1060px !important;
+      max-width: 1060px !important;
+      margin: 0 !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      background-color: #FFFFFF !important;
+      font-size: 11px !important;
+    }
+
+    .pdf-export-mode .no-print {
+      display: none !important;
+    }
+
+    .pdf-export-mode .print-overflow-visible {
+      overflow: visible !important;
+    }
+
+    .pdf-export-mode .print-grid-3 {
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 8px !important;
+    }
+
+    .pdf-export-mode .print-grid-2 {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 12px !important;
+    }
+
+    .pdf-export-mode .print-col-span-2 {
+      grid-column: span 2 / span 2 !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- PDF PREVIEW MODAL (NO PRINT) -->
+  <div id="pdf-preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/75 backdrop-blur-sm p-3 sm:p-5 no-print" onclick="if(event.target===this) closePdfPreviewModal()">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-6xl w-full h-[92vh] flex flex-col overflow-hidden">
+      <div class="bg-gov-navy text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 border-b-2 border-gov-gold">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gov-gold/20 border border-gov-gold/50 flex items-center justify-center text-gov-gold">
+            <i data-lucide="file-text" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold">Pratonton &amp; Muat Turun Laporan PDF (A4 Landskap)</h3>
+            <p id="pdf-preview-subtitle" class="text-xs text-slate-300">Dokumen rasmi sedia untuk dimuat turun dan ditandatangani</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <a id="pdf-direct-download-link" href="#" download="Laporan_Penilaian_Tapak_2026.pdf"
+            class="px-3.5 py-2 rounded-xl bg-gov-gold hover:bg-yellow-500 text-gov-navy text-xs font-extrabold shadow flex items-center gap-1.5 transition">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            Muat Turun Fail PDF
+          </a>
+          <button type="button" onclick="closePdfPreviewModal()"
+            class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold flex items-center gap-1 transition">
+            <i data-lucide="x" class="w-4 h-4"></i>
+            Tutup
+          </button>
+        </div>
+      </div>
+
+      <div class="flex-1 bg-slate-800 p-2 sm:p-3 overflow-hidden flex items-center justify-center">
+        <iframe id="pdf-preview-iframe" title="Pratonton Laporan PDF" class="w-full h-full rounded-xl bg-white shadow-inner border border-slate-600"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIGITAL TOOLKIT MODAL (NO PRINT) -->
+  <div id="toolkit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4 no-print" onclick="if(event.target===this) toggleToolkitModal(false)">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="bg-gov-navy text-white px-6 py-4 flex items-center justify-between border-b-2 border-gov-gold">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gov-gold/20 border border-gov-gold/50 flex items-center justify-center text-gov-gold">
+            <i data-lucide="compass" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold">Kit Alat Digital Percuma (Semakan Meja)</h3>
+            <p class="text-xs text-slate-300">5 Portal &amp; Aplikasi Rasmi Kerajaan untuk semakan awal di meja dan verifikasi lapangan</p>
+          </div>
+        </div>
+        <button type="button" onclick="toggleToolkitModal(false)" class="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition" aria-label="Tutup">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-3 text-xs sm:text-sm">
+        <p class="text-slate-600 text-xs bg-slate-100 p-3 rounded-xl border border-slate-200">
+          <strong>Tip Pelaksanaan:</strong> Sebelum turun ke tapak cadangan, pegawai penilai boleh melengkapkan hampir <strong>70% penilaian awal</strong> menggunakan lima aplikasi dan portal rasmi percuma di bawah:
+        </p>
+
+        <div class="grid grid-cols-1 gap-3">
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 flex items-start gap-3">
+            <span class="px-2.5 py-1 rounded-lg bg-gov-navy text-white font-extrabold text-xs shrink-0">1</span>
+            <div>
+              <h4 class="font-extrabold text-gov-navy">i-Plan (PLANMalaysia)</h4>
+              <p class="text-xs text-slate-700 mt-0.5">Menyemak zon guna tanah Rancangan Tempatan (RT), sempadan Kawasan Sensitif Alam Sekitar (KSAS), dan kawasan perindustrian / zon penampan kilang.</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 flex items-start gap-3">
+            <span class="px-2.5 py-1 rounded-lg bg-gov-navy text-white font-extrabold text-xs shrink-0">2</span>
+            <div>
+              <h4 class="font-extrabold text-gov-navy">MyLot (JUPEM — Aplikasi Telefon Pintar)</h4>
+              <p class="text-xs text-slate-700 mt-0.5">Mengenal pasti sempadan lot tanah secara langsung di lapangan menggunakan GPS telefon pintar bagi mengesan pencerobohan jiran atau struktur haram.</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 flex items-start gap-3">
+            <span class="px-2.5 py-1 rounded-lg bg-gov-navy text-white font-extrabold text-xs shrink-0">3</span>
+            <div>
+              <h4 class="font-extrabold text-gov-navy">Public InfoBanjir (JPS)</h4>
+              <p class="text-xs text-slate-700 mt-0.5">Menyemak taburan stesen hujan, paras air sungai terdekat, dan rekod sejarah kejadian banjir di mukim berkenaan.</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 flex items-start gap-3">
+            <span class="px-2.5 py-1 rounded-lg bg-gov-navy text-white font-extrabold text-xs shrink-0">4</span>
+            <div>
+              <h4 class="font-extrabold text-gov-navy">MyGeoMap (JMG)</h4>
+              <p class="text-xs text-slate-700 mt-0.5">Menyemak jenis batuan asas, profil geologi, zon bahaya seismik, serta kawasan berisiko tanah runtuh atau tanah bekas lombong.</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 flex items-start gap-3">
+            <span class="px-2.5 py-1 rounded-lg bg-gov-navy text-white font-extrabold text-xs shrink-0">5</span>
+            <div>
+              <h4 class="font-extrabold text-gov-navy">Google Earth Pro / Google Maps</h4>
+              <p class="text-xs text-slate-700 mt-0.5">Mengukur jarak ke utiliti dan zon penampan (<em>Measure Distance</em>), menyemak profil kecerunan permukaan (<em>Elevation Profile</em>), serta melihat sejarah perubahan fizikal tapak melalui fungsi <em>Historical Imagery</em>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end">
+        <button type="button" onclick="toggleToolkitModal(false)" class="px-4 py-2 rounded-xl bg-gov-navy hover:bg-gov-dark text-white text-xs font-bold transition">
+          Tutup Panduan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP INSTITUTIONAL HEADER (NO PRINT) -->
+  <header class="bg-gov-navy text-white shadow-lg border-b-4 border-gov-gold no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div class="w-12 h-12 rounded-xl bg-gov-gold/15 border border-gov-gold/40 flex items-center justify-center shrink-0 text-gov-gold">
+            <i data-lucide="landmark" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded bg-gov-gold text-gov-navy">
+                Versi 2026 • Gred Pelaburan Awam
+              </span>
+              <span class="text-xs text-slate-300">Piawaian JKR, Akta 172 &amp; Pengurusan Nilai (MoF / KE)</span>
+            </div>
+            <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight mt-1">
+              Sistem Penilaian Tapak Strategik Kerajaan (Matriks Risiko &amp; LCC)
+            </h1>
+            <p class="text-xs text-slate-300 mt-0.5">
+              Saringan Mandatori (Lulus / Gagal), Matriks Wajaran 100 Markah &amp; Penjanaan Laporan Eksekutif
+            </p>
+          </div>
+        </div>
+
+        <!-- QUICK UTILITY TOOLBAR -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- 1. Digital Toolkit Button -->
+          <button type="button" onclick="toggleToolkitModal(true)" class="px-3 py-2 rounded-xl text-xs font-bold bg-gov-gold hover:bg-yellow-500 text-gov-navy shadow flex items-center gap-1.5 transition">
+            <i data-lucide="compass" class="w-4 h-4"></i>
+            Kit Alat Digital (Semakan Meja)
+          </button>
+
+          <!-- 2. Preset Dropdown -->
+          <div class="relative">
+            <select id="preset-selector" onchange="handlePresetChange(this.value)" aria-label="Isi Contoh Data"
+              class="appearance-none pl-3 pr-8 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/25 focus:outline-none focus:ring-2 focus:ring-gov-gold cursor-pointer">
+              <option value="" class="text-slate-900">Isi Contoh Data...</option>
+              <option value="optimum" class="text-slate-900">Contoh 1: Tapak Lulus Optimum (88/100)</option>
+              <option value="bersyarat" class="text-slate-900">Contoh 2: Lulus Bersyarat - Mitigasi LCC (65/100)</option>
+              <option value="nogo" class="text-slate-900">Contoh 3: Tapak Ditolak Fasa 1 (Gagal)</option>
+            </select>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-300 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          </div>
+
+          <!-- 3. Save Draft -->
+          <button type="button" onclick="saveDraftToLocal(true)" class="px-3 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/25 flex items-center gap-1.5 transition">
+            <i data-lucide="save" class="w-3.5 h-3.5 text-gov-gold"></i>
+            Simpan Draf
+          </button>
+
+          <!-- 4. Export JSON -->
+          <button type="button" onclick="exportDraftJson()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/25 flex items-center gap-1.5 transition">
+            <i data-lucide="download" class="w-3.5 h-3.5 text-gov-gold"></i>
+            Eksport JSON
+          </button>
+
+          <!-- 5. Import JSON -->
+          <label class="px-3 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/25 flex items-center gap-1.5 transition cursor-pointer">
+            <i data-lucide="upload" class="w-3.5 h-3.5 text-gov-gold"></i>
+            Muat Naik JSON
+            <input type="file" accept=".json" onchange="importDraftJson(event)" class="hidden" />
+          </label>
+
+          <!-- 6. Reset -->
+          <button type="button" id="btn-reset-form" onclick="resetForm()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-red-600/85 hover:bg-red-600 text-white border border-red-400/40 flex items-center gap-1.5 transition">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            Set Semula
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- STICKY LIVE DASHBOARD STATUS BAR (NO PRINT) -->
+  <div class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 items-center">
+        <!-- Fasa 1 Status -->
+        <div class="flex items-center justify-between bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200">
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Status Fasa 1 (Saringan)</div>
+            <div id="sticky-fasa1-status" class="text-xs sm:text-sm font-extrabold text-emerald-700 mt-0.5">15 / 15 LULUS</div>
+          </div>
+          <span id="sticky-fasa1-badge" class="w-3 h-3 rounded-full bg-emerald-500 shrink-0"></span>
+        </div>
+
+        <!-- Fasa 2 Score -->
+        <div class="bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Markah Fasa 2</span>
+            <span id="sticky-score-text" class="text-xs sm:text-sm font-extrabold text-gov-navy">100 / 100</span>
+          </div>
+          <div class="w-full bg-slate-200 h-1.5 rounded-full mt-1.5 overflow-hidden">
+            <div id="sticky-score-bar" class="bg-emerald-600 h-1.5 rounded-full transition-all duration-300" style="width: 100%"></div>
+          </div>
+        </div>
+
+        <!-- Risk Breakdown -->
+        <div class="bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Taburan Tahap Risiko</div>
+          <div class="flex items-center gap-2 mt-1 text-xs font-bold">
+            <span class="inline-flex items-center gap-1 text-emerald-700"><span class="w-2 h-2 rounded-full bg-emerald-500"></span><span id="count-hijau">10</span> Hijau</span>
+            <span class="inline-flex items-center gap-1 text-amber-700"><span class="w-2 h-2 rounded-full bg-amber-500"></span><span id="count-kuning">0</span> Kuning</span>
+            <span class="inline-flex items-center gap-1 text-red-700"><span class="w-2 h-2 rounded-full bg-red-500"></span><span id="count-merah">0</span> Merah</span>
+          </div>
+        </div>
+
+        <!-- Executive Verdict + Print Action -->
+        <div class="flex items-center gap-2">
+          <div id="sticky-decision-box" class="flex-1 bg-emerald-50 px-3.5 py-2 rounded-xl border border-emerald-300 flex items-center justify-between">
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Keputusan Akhir</div>
+              <div id="sticky-decision-text" class="text-xs sm:text-sm font-extrabold text-emerald-800 mt-0.5">LULUS (OPTIMUM)</div>
+            </div>
+          </div>
+          <button type="button" id="btn-top-pdf" onclick="generateExecutivePdf()" title="Jana &amp; Pratonton PDF Laporan Eksekutif"
+            class="px-3.5 py-2.5 rounded-xl bg-gov-navy hover:bg-gov-dark text-white font-bold text-xs shadow flex items-center gap-1.5 shrink-0 transition">
+            <i data-lucide="file-down" class="w-4 h-4 text-gov-gold"></i>
+            <span class="hidden sm:inline">Jana PDF</span>
+          </button>
+          <button type="button" onclick="printExecutiveReport()" title="Cetak Terus Melalui Pelayar"
+            class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-gov-navy border border-slate-300 font-bold text-xs shadow-sm flex items-center justify-center shrink-0 transition">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT WORKSPACE -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+
+    <!-- BAHAGIAN A: PROFIL PROJEK & TAPAK CADANGAN (NO PRINT) -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden no-print">
+      <div class="bg-gov-navy px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2.5 py-1 rounded-lg bg-gov-gold text-gov-navy font-extrabold text-xs">BAHAGIAN A</span>
+          <h2 class="text-base sm:text-lg font-bold text-white">Profil Projek &amp; Maklumat Tapak Cadangan</h2>
+        </div>
+        <span class="text-xs text-slate-300 hidden sm:inline">Maklumat ini dipaparkan secara langsung pada Laporan Eksekutif</span>
+      </div>
+
+      <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="md:col-span-2">
+          <label for="input-nama-projek" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Nama Projek Pembangunan</label>
+          <input type="text" id="input-nama-projek" oninput="onMetadataInput()" placeholder="Cth: Cadangan Pembinaan Kompleks Pentadbiran Bersepadu Daerah Sepang"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gov-navy focus:border-gov-navy" />
+        </div>
+        <div>
+          <label for="input-kod-tapak" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Kod / Rujukan Tapak</label>
+          <input type="text" id="input-kod-tapak" oninput="onMetadataInput()" placeholder="Cth: JPTS/2026/SEL-001"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gov-navy focus:border-gov-navy" />
+        </div>
+        <div>
+          <label for="input-agensi" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Agensi / Kementerian Pemohon</label>
+          <input type="text" id="input-agensi" oninput="onMetadataInput()" placeholder="Cth: Jabatan Kerja Raya / Kementerian Kesihatan Malaysia"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gov-navy focus:border-gov-navy" />
+        </div>
+        <div>
+          <label for="input-lokasi" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Lokasi Tapak Cadangan (Mukim / Daerah / Negeri)</label>
+          <input type="text" id="input-lokasi" oninput="onMetadataInput()" placeholder="Cth: Mukim Dengkil, Daerah Sepang, Selangor"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gov-navy focus:border-gov-navy" />
+        </div>
+        <div>
+          <label for="input-lot-keluasan" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">No. Lot / Koordinat &amp; Keluasan Tapak</label>
+          <input type="text" id="input-lot-keluasan" oninput="onMetadataInput()" placeholder="Cth: Lot PT 4512 (2.8612° N, 101.6789° E) — 4.85 Hektar"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gov-navy focus:border-gov-navy" />
+        </div>
+        <div>
+          <label for="input-tarikh" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Tarikh Lawatan / Penilaian Tapak</label>
+          <input type="date" id="input-tarikh" onchange="onMetadataInput()"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gov-navy focus:border-gov-navy" />
+        </div>
+        <div>
+          <label for="input-pegawai-penilai" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Nama &amp; Jawatan Ketua Penilai</label>
+          <input type="text" id="input-pegawai-penilai" oninput="onMetadataInput()" placeholder="Cth: Encik Ahmad bin Ismail (Penolong Pengarah M48 / Urus Setia Projek)"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gov-navy focus:border-gov-navy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- FASA 1: SARINGAN MANDATORI (LULUS / GAGAL — 15 KRITERIA) (NO PRINT) -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden no-print">
+      <div class="bg-gov-navy px-6 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2.5 py-1 rounded-lg bg-red-600 text-white font-extrabold text-xs">FASA 1</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-white">Saringan Mandatori (Lulus / Gagal — 15 Kriteria Halangan Mutlak)</h2>
+            <p class="text-xs text-slate-300">Klik butang <strong>Kaedah Pengukuran &amp; Bukti</strong> pada setiap baris untuk panduan semakan tapak &amp; portal GIS</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="toggleAllFasa1Guides()"
+            class="px-3 py-1.5 rounded-lg text-xs font-bold bg-gov-gold/20 hover:bg-gov-gold/30 text-gov-gold border border-gov-gold/40 transition flex items-center gap-1">
+            <i data-lucide="book-open-check" class="w-3.5 h-3.5"></i>
+            Buka / Tutup Semua Panduan
+          </button>
+          <button type="button" onclick="setAllFasa1('LULUS')"
+            class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-400/30 transition">
+            Tandakan Semua Lulus
+          </button>
+        </div>
+      </div>
+
+      <!-- Alert Banner if any Fasa 1 Fails -->
+      <div id="fasa1-alert-banner" class="hidden bg-red-50 border-b border-red-200 px-6 py-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <i data-lucide="octagon-alert" class="w-6 h-6 text-red-600 shrink-0 mt-0.5"></i>
+            <div>
+              <h3 class="text-sm font-extrabold text-red-900">AMARAN SARINGAN MANDATORI: TAPAK GAGAL FASA 1</h3>
+              <p class="text-xs text-red-800 mt-0.5">
+                Tapak ini mencetuskan halangan mutlak pada kriteria berikut dan <strong>DITOLAK SERTA-MERTA</strong> tanpa perlu pengiraan markah Fasa 2:
+              </p>
+              <ul id="fasa1-failed-list" class="list-disc list-inside text-xs font-semibold text-red-900 mt-1.5 space-y-0.5"></ul>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0 bg-white p-2.5 rounded-xl border border-red-200">
+            <span class="text-xs font-bold text-slate-700">Mod Fasa 2:</span>
+            <button type="button" id="btn-toggle-fasa2-lock" onclick="toggleFasa2Lock()"
+              class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-gov-navy text-white hover:bg-gov-dark transition">
+              Buka Fasa 2 untuk Simulasi Sahaja
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-6">
+        <div id="fasa1-container" class="space-y-3">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- FASA 2: MATRIKS PEMARKAHAN STRATEGIK (100 MARKAH — 10 DIMENSI) (NO PRINT) -->
+    <section id="fasa2-section" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden no-print transition-all">
+      <div class="bg-gov-navy px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2.5 py-1 rounded-lg bg-gov-gold text-gov-navy font-extrabold text-xs">FASA 2</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-white">Matriks Pemarkahan Strategik &amp; Mitigasi LCC (100 Markah — 10 Dimensi)</h2>
+            <p class="text-xs text-slate-300">Pilih Tahap Risiko (Hijau / Kuning / Merah) beserta rujukan panduan pengukuran pada setiap dimensi</p>
+          </div>
+        </div>
+        <span id="fasa2-lock-pill" class="hidden px-3 py-1 rounded-full bg-red-600 text-white text-xs font-extrabold">
+          DIKUNCI (GAGAL FASA 1)
+        </span>
+      </div>
+
+      <!-- Locked Overlay Message when Fasa 1 fails and user hasn't enabled simulation -->
+      <div id="fasa2-locked-notice" class="hidden p-8 text-center bg-slate-50 border-b border-slate-200">
+        <div class="w-12 h-12 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="lock" class="w-6 h-6"></i>
+        </div>
+        <h3 class="text-base font-extrabold text-slate-900">Penilaian Fasa 2 Dikunci Secara Automatik</h3>
+        <p class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto mt-1">
+          Mengikut prosedur penilaian tapak Kerajaan, tapak yang gagal mana-mana kriteria mandatori di Fasa 1 ditolak serta-merta tanpa perlu pengiraan markah.
+        </p>
+        <button type="button" onclick="toggleFasa2Lock()" class="mt-4 px-4 py-2 rounded-xl bg-gov-navy hover:bg-gov-dark text-white text-xs font-bold transition">
+          Buka Fasa 2 untuk Simulasi Sahaja (Rujukan Memo Penolakan)
+        </button>
+      </div>
+
+      <div id="fasa2-body" class="p-6 space-y-6">
+        <div id="fasa2-container" class="space-y-6">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- FASA 3 & LAPORAN EKSEKUTIF RASMI BOLEH CETAK (A4 LANDSCAPE) -->
+    <section id="executive-report-section" class="bg-white rounded-2xl shadow-md border-2 border-gov-navy/25 overflow-hidden">
+      <!-- Official Letterhead / Header -->
+      <div class="bg-gov-navy text-white px-6 py-4 border-b-4 border-gov-gold print-keep-together">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-widest text-gov-gold">
+              Jawatankuasa Pemilihan Tapak Projek Pembangunan Kerajaan • Versi 2026
+            </div>
+            <h2 class="text-lg sm:text-xl font-extrabold tracking-tight mt-0.5">
+              LAPORAN PENILAIAN TAPAK STRATEGIK KERAJAAN (MATRIKS RISIKO &amp; LCC)
+            </h2>
+          </div>
+          <div class="text-left sm:text-right text-xs">
+            <div class="text-slate-300">Kod Tapak / Rujukan: <span id="rep-kod-tapak" class="font-mono font-bold text-white">-</span></div>
+            <div class="text-slate-300 mt-0.5">Kaedah: <span class="font-bold text-gov-gold">Saringan Mandatori &amp; Wajaran 100 Markah</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-6 space-y-6">
+        <!-- 1. Maklumat Profil Projek (Kept intact as one topic) -->
+        <div class="print-keep-together">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-gov-navy border-b border-slate-200 pb-1.5 mb-2.5">
+            1. Profil Projek &amp; Maklumat Tapak Cadangan
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 print-grid-3 gap-2.5 text-xs">
+            <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200 lg:col-span-2 print-col-span-2">
+              <span class="text-slate-500 font-semibold block">Nama Projek:</span>
+              <span id="rep-nama-projek" class="font-bold text-slate-900 text-sm mt-0.5 block">- Belum Diisi -</span>
+            </div>
+            <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+              <span class="text-slate-500 font-semibold block">Agensi / Kementerian Pemohon:</span>
+              <span id="rep-agensi" class="font-bold text-slate-900 text-sm mt-0.5 block">- Belum Diisi -</span>
+            </div>
+            <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+              <span class="text-slate-500 font-semibold block">Lokasi Tapak (Mukim / Daerah / Negeri):</span>
+              <span id="rep-lokasi" class="font-bold text-slate-900 text-sm mt-0.5 block">- Belum Diisi -</span>
+            </div>
+            <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+              <span class="text-slate-500 font-semibold block">No. Lot / Koordinat &amp; Keluasan Tapak:</span>
+              <span id="rep-lot-keluasan" class="font-bold text-slate-900 text-sm mt-0.5 block">- Belum Diisi -</span>
+            </div>
+            <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+              <span class="text-slate-500 font-semibold block">Tarikh Penilaian &amp; Ketua Penilai:</span>
+              <span id="rep-tarikh-pegawai" class="font-bold text-slate-900 text-sm mt-0.5 block">-</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Ringkasan Keputusan Fasa 1 (Kept intact on Page 1 with Profil Projek) -->
+        <div class="print-keep-together">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-gov-navy border-b border-slate-200 pb-1.5 mb-2.5">
+            2. Keputusan Saringan Mandatori (Fasa 1 — 15 Kriteria Halangan Mutlak)
+          </h3>
+          <div id="rep-fasa1-banner" class="p-3 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-950 text-xs mb-2.5">
+            <!-- Populated by JS -->
+          </div>
+          <div id="rep-fasa1-checklist" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 print-grid-3 gap-1.5 text-[11px]">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- 3. Jadual Lengkap Fasa 2 (Starts cleanly on Page 2; each dimension row stays unbroken) -->
+        <div class="print-page-break-before">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-1.5 mb-2.5 print-keep-together">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-gov-navy">
+              3. Matriks Pemarkahan Strategik, Impak, Cadangan Mitigasi &amp; Life Cycle Cost (Fasa 2)
+            </h3>
+            <span class="text-xs font-bold text-slate-600">Jumlah Markah Fasa 2: <span id="rep-table-total-badge" class="text-gov-navy font-extrabold">100 / 100</span></span>
+          </div>
+
+          <div class="overflow-x-auto print-overflow-visible rounded-xl border border-slate-300">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-gov-navy text-white uppercase text-[10px] tracking-wider">
+                  <th class="py-2 px-2.5 border-r border-slate-600 w-[14%]">Dimensi Penilaian</th>
+                  <th class="py-2 px-2 border-r border-slate-600 w-[9%] text-center">Tahap Risiko &amp; Skor</th>
+                  <th class="py-2 px-2.5 border-r border-slate-600 w-[17%]">Penerangan</th>
+                  <th class="py-2 px-2.5 border-r border-slate-600 w-[17%]">Impak</th>
+                  <th class="py-2 px-2.5 border-r border-slate-600 w-[18%]">Cadangan Mitigasi</th>
+                  <th class="py-2 px-2.5 border-r border-slate-600 w-[15%]">Life Cycle Cost (LCC)</th>
+                  <th class="py-2 px-2.5 w-[10%]">Catatan / Bukti Panel</th>
+                </tr>
+              </thead>
+              <tbody id="rep-matrix-tbody" class="divide-y divide-slate-200 bg-white">
+                <!-- Populated by JS -->
+              </tbody>
+              <tbody>
+                <tr class="bg-slate-100 font-extrabold text-slate-900 border-t-2 border-gov-navy">
+                  <td class="py-2.5 px-2.5 border-r border-slate-300 uppercase">Jumlah Keseluruhan Fasa 2</td>
+                  <td id="rep-tfoot-score" class="py-2.5 px-2 border-r border-slate-300 text-center text-sm text-gov-navy">100 / 100</td>
+                  <td colspan="5" id="rep-tfoot-breakdown" class="py-2.5 px-2.5 text-xs font-semibold text-slate-700">
+                    Taburan Risiko: 10 Hijau | 0 Kuning | 0 Merah
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- LAST PAGE: Fasa 3 (Ambang Keputusan Eksekutif) + Bahagian 5 (Pengesahan Jawatankuasa) kept together -->
+        <div class="print-page-break-before print-keep-together space-y-5">
+          <!-- 4. Fasa 3: Ambang Keputusan Eksekutif -->
+          <div>
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-gov-navy border-b border-slate-200 pb-1.5 mb-2.5">
+              4. Fasa 3: Ambang Keputusan Eksekutif &amp; Perakuan Jawatankuasa
+            </h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 print-grid-3 gap-2.5 mb-3 text-xs">
+              <div id="thresh-card-optimum" class="p-3 rounded-xl border-2 border-emerald-600 bg-emerald-50">
+                <div class="font-extrabold text-emerald-950">80 – 100 MARKAH: LULUS (OPTIMUM)</div>
+                <p class="text-emerald-900 mt-1 text-[11px]">Berdaya maju tanpa perlu suntikan bajet mitigasi luar jangka. Teruskan perolehan.</p>
+              </div>
+              <div id="thresh-card-bersyarat" class="p-3 rounded-xl border border-slate-200 bg-slate-50 opacity-65">
+                <div class="font-extrabold text-amber-950">60 – 79 MARKAH: LULUS BERSYARAT</div>
+                <p class="text-amber-900 mt-1 text-[11px]">Tapak berpotensi tetapi wajib lampirkan kertas justifikasi bajet tambahan CapEx/OpEx (MoF / KE) sebelum pewartaan.</p>
+              </div>
+              <div id="thresh-card-ditolak" class="p-3 rounded-xl border border-slate-200 bg-slate-50 opacity-65">
+                <div class="font-extrabold text-red-950">&lt; 60 MARKAH / GAGAL FASA 1: DITOLAK</div>
+                <p class="text-red-900 mt-1 text-[11px]">Tidak ekonomik (beban LCC tinggi) atau gagal saringan mandatori. Wajib cari tapak alternatif.</p>
+              </div>
+            </div>
+
+            <div id="rep-final-verdict-box" class="p-3.5 rounded-2xl border-2 border-emerald-600 bg-emerald-50">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-600">Status Kelulusan Akhir Tapak Cadangan:</div>
+                  <div id="rep-final-verdict-title" class="text-base sm:text-lg font-extrabold text-emerald-950 mt-0.5">
+                    LULUS (OPTIMUM — TERUSKAN PEROLEHAN)
+                  </div>
+                </div>
+                <div class="text-left sm:text-right shrink-0">
+                  <span class="text-xs font-bold text-slate-600 block">Skor Wajaran Akhir</span>
+                  <span id="rep-final-verdict-score" class="text-2xl font-extrabold text-emerald-700">100<span class="text-xs text-slate-400">/100</span></span>
+                </div>
+              </div>
+              <p id="rep-final-verdict-desc" class="text-xs text-emerald-900 mt-1.5 leading-relaxed">
+                Tapak melepasi kesemua 15 kriteria saringan mandatori Fasa 1 dan mencapai skor optimum. Tiada suntikan dana mitigasi luar jangka diperlukan.
+              </p>
+            </div>
+          </div>
+
+          <!-- 5. Ruangan Tandatangan & Pengesahan Rasmi (Includes Project Name, Final Marks & Final Result) -->
+          <div>
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-gov-navy border-b border-slate-200 pb-1.5 mb-2.5">
+              5. Pengesahan Jawatankuasa Pemilihan Tapak
+            </h3>
+
+            <!-- Sign-off Reference Summary Banner so signers see exact Project Name, Marks & Result on the last page -->
+            <div class="mb-3 p-3 rounded-xl border-2 border-gov-navy/30 bg-slate-50 text-xs">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-gov-navy mb-1.5">
+                Ringkasan Pengesahan Rasmi (Rujukan Penandatangan):
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 print-grid-3 gap-2">
+                <div class="sm:col-span-2 print-col-span-2 bg-white p-2 rounded-lg border border-slate-200">
+                  <span class="text-[10px] font-bold uppercase text-slate-500 block">Nama Projek &amp; Kod Tapak:</span>
+                  <span id="sig-nama-projek" class="font-extrabold text-slate-900 text-xs block mt-0.5">- Belum Diisi -</span>
+                  <span class="text-[11px] text-slate-600 block mt-0.5">Kod Rujukan: <strong id="sig-kod-tapak" class="font-mono text-gov-navy">-</strong></span>
+                </div>
+                <div class="bg-white p-2 rounded-lg border border-slate-200 flex flex-col justify-between">
+                  <div>
+                    <span class="text-[10px] font-bold uppercase text-slate-500 block">Markah Akhir &amp; Status Fasa 1:</span>
+                    <div class="flex items-center justify-between gap-2 mt-0.5">
+                      <span id="sig-final-score" class="text-base font-extrabold text-gov-navy">100 / 100</span>
+                      <span id="sig-fasa1-status" class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-emerald-100 text-emerald-800">FASA 1: LULUS</span>
+                    </div>
+                  </div>
+                  <div class="mt-1 pt-1 border-t border-slate-100">
+                    <span class="text-[10px] font-bold uppercase text-slate-500 block">Keputusan Rasmi Akhir:</span>
+                    <span id="sig-final-verdict" class="font-extrabold text-xs text-emerald-800 block mt-0.5">LULUS (OPTIMUM)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 print-grid-2 gap-4 text-xs">
+              <div class="border border-slate-300 rounded-xl p-3.5 bg-slate-50/60">
+                <div class="font-bold text-slate-800">Disediakan Oleh (Ketua Pasukan Penilai / Urus Setia):</div>
+                <div class="h-11 border-b border-dashed border-slate-400 mt-3 mb-2"></div>
+                <div class="space-y-0.5 text-slate-700">
+                  <div><strong>Nama &amp; Jawatan:</strong> <span id="sig-pegawai">-</span></div>
+                  <div><strong>Agensi:</strong> <span id="sig-agensi">-</span></div>
+                  <div><strong>Tarikh:</strong> <span id="sig-tarikh">-</span></div>
+                </div>
+              </div>
+              <div class="border border-slate-300 rounded-xl p-3.5 bg-slate-50/60">
+                <div class="font-bold text-slate-800">Disahkan &amp; Diperakukan Oleh (Pengerusi Jawatankuasa):</div>
+                <div class="h-11 border-b border-dashed border-slate-400 mt-3 mb-2"></div>
+                <div class="space-y-0.5 text-slate-700">
+                  <div><strong>Nama &amp; Jawatan:</strong> ________________________________________</div>
+                  <div><strong>Cop Rasmi Jabatan:</strong> ____________________________________</div>
+                  <div><strong>Tarikh:</strong> _______________________________________________</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Print Button at Bottom (NO PRINT) -->
+        <div class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 no-print">
+          <p class="text-xs text-slate-500">
+            Klik <strong>Jana &amp; Pratonton PDF</strong> untuk memuat turun fail PDF A4 Landskap secara terus, atau gunakan <strong>Cetak Pelayar</strong>.
+          </p>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button type="button" onclick="printExecutiveReport()"
+              class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-gov-navy border border-slate-300 font-bold text-xs sm:text-sm flex items-center gap-2 transition">
+              <i data-lucide="printer" class="w-4 h-4"></i>
+              Cetak Pelayar
+            </button>
+            <button type="button" id="btn-bottom-pdf" onclick="generateExecutivePdf()"
+              class="px-5 py-3 rounded-xl bg-gov-navy hover:bg-gov-dark text-white font-extrabold text-xs sm:text-sm shadow-md flex items-center gap-2 transition">
+              <i data-lucide="file-down" class="w-4 h-4 text-gov-gold"></i>
+              Jana &amp; Pratonton PDF
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER (NO PRINT) -->
+  <footer class="bg-gov-dark text-slate-400 text-xs py-5 mt-10 border-t border-slate-800 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div>Sistem Penilaian Tapak Strategik Kerajaan (Matriks Risiko &amp; LCC — Versi 2026)</div>
+      <div>Rujukan: Garis Panduan Geoteknikal JKR, Akta 172, Pengurusan Nilai (MoF / KE) &amp; Portal GIS Kerajaan</div>
+    </div>
+  </footer>
+
+  <!-- APPLICATION SCRIPT -->
+  <script>
+    // =========================================================================
+    // 1. DATA: FASA 1 — 15 KRITERIA SARINGAN MANDATORI (LULUS / GAGAL)
+    // =========================================================================
+    const fasa1Criteria = [
+      {
+        id: 1,
+        title: "Bebas Bahaya Geoteknikal (Cerun <35°)",
+        lulus: "Keadaan Topografi: Tapak berada di cerun Kelas I, II, atau III (kecerunan ≤ 35°).",
+        gagal: "Berada di Cerun Kelas IV (kecerunan > 35°).",
+        method: "Atas Talian: Semak profil ketinggian menggunakan Google Earth Pro (Elevation Profile) atau portal i-Plan PLANMalaysia. Lawatan Tapak: Periksa secara visual; jika cerun terlalu curam untuk didaki dengan berjalan kaki atau ada kesan tanah runtuh lama, rujuk JMG / JKR Cerun.",
+        evidence: "Peta kecerunan / Ulasan ringkas JMG atau JKR."
+      },
+      {
+        id: 2,
+        title: "Bebas Bahaya Seismik (Seismic Hazard Map JMG)",
+        lulus: "Keadaan Geologi: Tapak berada di luar zon garisan sesar gempa (seismik) aktif.",
+        gagal: "Terletak di atas garisan sesar gempa (seismik) aktif.",
+        method: "Semakan Dokumen: Rujuk Peta Bahaya Seismik Malaysia terbitan JMG (MyGeoMap) atau mohon pengesahan bertulis daripada pejabat JMG Negeri sama ada lot merentasi garisan sesar aktif.",
+        evidence: "Surat pengesahan / cetakan peta JMG."
+      },
+      {
+        id: 3,
+        title: "Bebas Pencemaran Tanah",
+        lulus: "Keselamatan Tanah: Tanah bebas daripada mendapan atau bahan toksik; bagi kes tanah bekas lombong, pelan rawatan tapak mestilah telah diluluskan oleh Jabatan Alam Sekitar (JAS).",
+        gagal: "Tanah bekas lombong yang mendap atau bertoksik tanpa pelan rawatan diluluskan Jabatan Alam Sekitar (JAS).",
+        method: "Semakan Sejarah & Tapak: Semak rekod guna tanah terdahulu di Pejabat Tanah (PTG/PDT) bagi mengesan bekas lombong atau tapak pelupusan. Di tapak, perhatikan air bertakung berwarna pelik, bau kimia, sisa toksik, atau lubang mendapan.",
+        evidence: "Rekod carian tanah / Surat kelulusan pelan rawatan JAS (jika bekas lombong)."
+      },
+      {
+        id: 4,
+        title: "Bebas Isu Setinggan",
+        lulus: "Tapak bebas sepenuhnya daripada sebarang penempatan setinggan tegar.",
+        gagal: "Wujud penempatan setinggan tegar di atas tapak cadangan.",
+        method: "Lawatan Tapak & Agensi: Lakukan pemeriksaan fizikal di seluruh lot menggunakan kamera bergeotag (GPS timestamped photo) atau dron untuk mengesan rumah papan/zink haram, serta semak rekod bancian dengan PBT / Pejabat Daerah.",
+        evidence: "Gambar bertarikh di tapak & pengesahan PBT."
+      },
+      {
+        id: 5,
+        title: "Bebas Isu Pencerobohan Tanah dengan Binaan Kekal",
+        lulus: "Tanah dengan hak milik sah tanpa sebarang pencerobohan binaan kekal tidak sah.",
+        gagal: "Struktur kekal dibina tanpa Kebenaran Merancang (KM) atau pelan bangunan PBT, atau pencerobohan fizikal di atas tanah tanpa hak milik sah.",
+        method: "Semakan Sempadan: Padankan pelan ukur dengan sempadan sebenar menggunakan aplikasi telefon pintar JUPEM MyLot. Perhatikan struktur konkrit (bengkel, rumah ibadat tanpa kebenaran, tembok jiran) dan semak status KM dengan PBT.",
+        evidence: "Paparan MyLot & semakan status KM di PBT."
+      },
+      {
+        id: 6,
+        title: "Tiada Isu Pemilikan Tanah",
+        lulus: "Tanah berstatus hak milik Kerajaan (PTP/Negeri), ATAU proses Pengambilan Balik Tanah (PBT) bagi tanah persendirian telah selesai dan peruntukannya diluluskan.",
+        gagal: "Tanah hak milik persendirian yang memerlukan Pengambilan Balik Tanah (PBT) tetapi tiada peruntukan berasingan diluluskan atau pengambilan masih belum selesai.",
+        method: "Carian Rasmi: Lakukan Carian Rasmi Hak Milik di Pejabat Tanah untuk mengesahkan pemilik berdaftar adalah Pesuruhjaya Tanah Persekutuan (PTP) atau Kerajaan Negeri. Jika tanah swasta, semak surat kelulusan peruntukan Pengambilan Balik Tanah (APT).",
+        evidence: "Sijil Carian Rasmi / Surat kelulusan bajet APT (MoF / KE)."
+      },
+      {
+        id: 7,
+        title: "Kawasan Warisan Kebangsaan / Arkeologi Dilindungi Mutlak",
+        lulus: "Tapak berada di luar kawasan yang diwartakan sebagai Kawasan Warisan Kebangsaan atau Rizab Arkeologi yang dilindungi.",
+        gagal: "Terletak di dalam Kawasan Warisan Kebangsaan atau Rizab Arkeologi yang dilindungi mutlak di bawah undang-undang Persekutuan.",
+        method: "Semakan Daftar Warta: Semak pangkalan data warta di laman web Jabatan Warisan Negara (JWN) atau mohon surat pengesahan bertulis daripada JWN / Muzium Negeri.",
+        evidence: "Surat pengesahan bebas zon warisan daripada JWN."
+      },
+      {
+        id: 8,
+        title: "Pematuhan Warta Rancangan Tempatan (RT) / RSN",
+        lulus: "Cadangan pemajuan dan guna tanah mematuhi sepenuhnya peruntukan Warta Rancangan Tempatan (RT) dan Rancangan Struktur Negeri (RSN) di bawah Seksyen 18 & 19 (Akta 172).",
+        gagal: "Guna tanah yang dicadangkan bercanggah dengan Warta Rancangan Tempatan (RT) atau Rancangan Struktur Negeri (RSN) yang sedang berkuat kuasa.",
+        method: "Semakan Portal & PBT: Semak zon guna tanah lot di portal i-Plan PLANMalaysia atau mohon Surat Pengesahan Zon Guna Tanah daripada Jabatan Perancang Bandar PBT (Akta 172).",
+        evidence: "Cetakan zon guna tanah i-Plan / Surat PBT."
+      },
+      {
+        id: 9,
+        title: "Bebas Koridor Utiliti & Infrastruktur Utama",
+        lulus: "Tapak pembinaan berada di luar kawasan rizab infrastruktur utama (Rizab Lebuh Raya, Pylon TNB, paip gas, rel, dan sungai) atau mempunyai kelulusan rasmi aktiviti berimpak rendah.",
+        gagal: "Pembinaan bangunan menceroboh rizab infrastruktur utama (Pylon TNB, paip gas utama, rel KTMB, lebuh raya, atau rizab sungai) tanpa kelulusan agensi.",
+        method: "Lawatan Tapak & Pelan: Perhatikan kewujudan menara Pylon TNB, penanda kuning/merah laluan paip gas PETRONAS, landasan KTMB, rizab lebuh raya (LLM), atau sungai di dalam lot.",
+        evidence: "Pelan ukur / ulasan agensi utiliti berkaitan."
+      },
+      {
+        id: 10,
+        title: "Urusan Pajakan, Pendaftaran Hak Milik & Tukar Syarat Selesai",
+        lulus: "Segala urusan perolehan hak milik diselesaikan sebelum pemajuan bermula; pajakan lama diserahkan kembali, PBN meluluskan pemberimilikan baharu dan hak milik rasmi berdaftar atas nama pemohon.",
+        gagal: "Tanah masih dalam pajakan lama, urusan pendaftaran hak milik atau tukar syarat nyata tanah masih belum diselesaikan mengikut Kanun Tanah Negara.",
+        method: "Semakan Geran Tanah: Periksa ruangan Syarat Nyata pada salinan hak milik terkini; pastikan ia selari dengan kegunaan projek (bukan lagi status Pertanian atau Pajakan Individu) dan tiada kaveat aktif.",
+        evidence: "Salinan Geran Tanah terkini."
+      },
+      {
+        id: 11,
+        title: "Pematuhan Penuh Zon Alam Sekitar (KSAS Tahap 1 & Pantai)",
+        lulus: "Tapak berada di luar Kawasan Sensitif Alam Sekitar (KSAS) Tahap 1, di luar Zon Hakisan Pantai, dan mematuhi anjakan Rizab Sungai.",
+        gagal: "Berada di dalam Kawasan Sensitif Alam Sekitar (KSAS) Tahap 1 (hutan paya bakau/gambut sensitif), atau menceroboh Rizab Sungai / Zon Hakisan Pantai.",
+        method: "Semakan GIS & JPS: Semak lapisan peta KSAS melalui portal i-Plan PLANMalaysia serta ukur jarak anjakan sungai/pantai dengan merujuk JPS dan Jabatan Perhutanan.",
+        evidence: "Cetakan peta KSAS / ulasan JPS."
+      },
+      {
+        id: 12,
+        title: "Pematuhan Penuh Zon Penampan Kilang / Industri",
+        lulus: "Tapak mematuhi sepenuhnya spesifikasi jarak Zon Penampan Kilang / Industri yang ditetapkan oleh PLANMalaysia dan JAS.",
+        gagal: "Gagal mematuhi jarak minimum Zon Penampan Kilang / Industri berhampiran.",
+        method: "Pengukuran Peta: Guna fungsi Measure Distance pada Google Maps untuk mengukur jarak lurus dari sempadan tapak ke pagar kilang terdekat dan bandingkan dengan garis panduan PLANMalaysia / JAS (50m–500m+ mengikut jenis industri).",
+        evidence: "Tangkap layar (screenshot) ukuran jarak Google Maps."
+      },
+      {
+        id: 13,
+        title: "Tiada Keterasingan Ekstrim / Ada Akses Bomba",
+        lulus: "Tapak mempunyai jarak laluan masuk ≤ 2.0 km dan dilengkapi laluan akses kecemasan mandatori (Bomba) yang mematuhi spesifikasi (atau pengecualian markas keselamatan strategik).",
+        gagal: "Lokasi terlalu terasing (> 2.0 km jalan masuk) atau tiada rizab laluan akses kecemasan mandatori untuk jentera Bomba.",
+        method: "Pengukuran Laluan: Ukur jarak jalan berturap dari jalan utama ke pintu masuk tapak menggunakan odometer kereta atau Google Maps (≤ 2.0 km) dan pastikan ada rizab jalan sah menyentuh sempadan lot untuk jentera Bomba.",
+        evidence: "Pelan menunjukkan rizab jalan & ukuran jarak Google Maps."
+      },
+      {
+        id: 14,
+        title: "Keluasan Bersih Lulus (Selepas Tolak Zon Penampan)",
+        lulus: "Baki keluasan tanah selepas ditolak Zon Penampan dan anjakan sempadan (setback) adalah mencukupi dan praktikal untuk bangunan utama mengikut syarat PBT.",
+        gagal: "Selepas ditolak Zon Penampan dan anjakan sempadan (setback), baki saiz tanah tidak memadai untuk memuatkan bangunan utama mengikut syarat PBT.",
+        method: "Kiraan Mudah Tapak: Ambil luas kasar tanah daripada geran, tolak anggaran 25%–30% untuk anjakan bangunan (setback), jalan dalaman, dan tempat letak kereta. Bandingkan baki luas dengan keperluan ruang (SOA) projek.",
+        evidence: "Jadual kiraan perbandingan luas bersih vs SOA."
+      },
+      {
+        id: 15,
+        title: "Akses Utiliti Dalam Grid (≤ 2.0 km / Off-Grid Terancang)",
+        lulus: "Jarak ke punca bekalan air dan elektrik adalah ≤ 2.0 km, ATAU kos penyambungan luar / reka bentuk kelestarian kendiri (off-grid) telah diperuntukkan.",
+        gagal: "Jarak punca bekalan elektrik dan air melebihi 2.0 km tanpa peruntukan penyambungan luar atau pelan kelestarian kendiri (off-grid).",
+        method: "Lawatan Tapak & Peta: Kesan tiang elektrik TNB, pencawang terdekat, dan paip utama air di sekitar kawasan, kemudian ukur jarak ke tapak menggunakan Google Maps (≤ 2.0 km). Jika > 2.0 km, semak sama ada bajet off-grid disertakan.",
+        evidence: "Ukuran jarak Google Maps / bukti peruntukan off-grid."
+      }
+    ];
+
+    // =========================================================================
+    // 2. DATA: FASA 2 — MATRIKS PEMARKAHAN STRATEGIK (100 MARKAH — 10 DIMENSI)
+    // =========================================================================
+    const fasa2Dimensions = [
+      {
+        code: "D1",
+        title: "Mandat Strategik & Keutamaan Dasar",
+        maxScore: 10,
+        criticalNote: "Wajaran Dasar & Tadbir Urus (10 Markah)",
+        options: {
+          HIJAU: {
+            score: 10,
+            label: "Keutamaan Kerajaan Negeri / Rancangan Induk Agensi / Arahan Kabinet.",
+            indicator: "Semak dokumen dasar projek: tersenarai rasmi dalam Rancangan Malaysia (RMK), Pelan Induk Agensi, atau Minit Jemaah Menteri.",
+            penerangan: "Projek selari dengan perancangan pembangunan jangka panjang Kerajaan (RMK) atau mendapat mandat terus Jemaah Menteri dengan siling peruntukan terancang.",
+            impak: "TIPIKAL — Proses kelulusan peruntukan (MoF / KE) dan penyelarasan antara agensi berjalan lancar mengikut jadual asal.",
+            mitigasi: "TIPIKAL — Kekalkan tadbir urus pemantauan projek sedia ada mengikut garis panduan Pengurusan Nilai.",
+            lcc: "TIPIKAL — Bajet pembangunan (CapEx) dan operasi tahunan (OpEx) telah diunjurkan secara seimbang."
+          },
+          KUNING: {
+            score: 5,
+            label: "Permohonan ad-hoc di luar pelan induk utama / laluan pantas (Fast-Track).",
+            indicator: "Permohonan baharu/segera di luar senarai perancangan induk asal yang memerlukan kelulusan khas.",
+            penerangan: "Permohonan luar jadual (ad-hoc) di luar pelan induk asal yang menuntut pelaksanaan segera tanpa perancangan awal yang menyeluruh.",
+            impak: "Risiko kesesakan proses kelulusan peruntukan di peringkat Agensi Pusat (MoF / KE) serta tekanan tempoh penyiapan fizikal.",
+            mitigasi: "Tubuhkan Pasukan Petugas Khas (Task Force), mohon pengecualian prosedur perolehan/PBT yang dibenarkan, dan guna kaedah binaan pantas (IBS).",
+            lcc: "Peningkatan kos pematuhan pantas dan risiko keperluan penyelarasan semula peruntukan penyelenggaraan (OpEx) pada fasa operasi."
+          },
+          MERAH: null
+        }
+      },
+      {
+        code: "D2A",
+        title: "Geoteknikal (Kecerunan Tapak)",
+        maxScore: 10,
+        criticalNote: "Penilaian Kestabilan Cerun (10 Markah)",
+        options: {
+          HIJAU: {
+            score: 10,
+            label: "Cerun Kelas I & II (< 25°). Permukaan landai & stabil.",
+            indicator: "Profil ketinggian Google Earth Pro atau peta cerun JKR/JMG menunjukkan kecerunan purata di bawah 25°.",
+            penerangan: "Topografi tapak berada pada zon landai hingga beralun ringan (Kelas I <15° atau Kelas II 15°–25°) yang selamat untuk kerja tanah standard.",
+            impak: "TIPIKAL — Kerja tanah minimum dan tidak mengurangkan keluasan bersih tapak boleh guna secara ketara.",
+            mitigasi: "TIPIKAL — Penyediaan perparitan permukaan dan penanaman rumput penutup bumi standard.",
+            lcc: "TIPIKAL — Kos struktur penahan (CapEx) dan penyelenggaraan cerun (OpEx) pada tahap minimum."
+          },
+          KUNING: {
+            score: 5,
+            label: "Cerun Kelas III (25° – 35°). Memerlukan kerja perlindungan cerun.",
+            indicator: "Kecerunan ketara antara 25° hingga 35° pada sebahagian atau keseluruhan lot (masih lulus syarat <35° Fasa 1).",
+            penerangan: "Tapak melibatkan cerun kelas sederhana tinggi (25°–35°) yang memerlukan kerja pemotongan teres, tembok penahan, dan kawalan hakisan.",
+            impak: "Tambahan kos kerja-kerja perlindungan cerun dan pengurangan luas tapak bersih akibat keperluan jarak zon penampan cerun.",
+            mitigasi: "Sediakan jarak anjakan (setback) 1:1 daripada kaki/puncak cerun ke bangunan, lantik jurutera geoteknikal untuk kajian cerun dan sistem saliran berteres.",
+            lcc: "Peningkatan CapEx (+15% hingga +25%) untuk struktur penahan (retaining wall / soil nailing) serta OpEx berkala bagi pemeriksaan cerun."
+          },
+          MERAH: null
+        }
+      },
+      {
+        code: "D2B",
+        title: "Geoteknikal (Jenis & Kekuatan Tanah)",
+        maxScore: 15,
+        criticalNote: "Wajaran Kritikal — Kos Asas & Cerucuk (15 Markah)",
+        options: {
+          HIJAU: {
+            score: 15,
+            label: "Tanah keras & stabil (laterit/batuan kukuh). Tiada kawasan berpaya.",
+            indicator: "Semakan portal MyGeoMap JMG & lawatan tapak mengesahkan tanah keras berumput biasa tanpa lumpur lembut atau batu hampar.",
+            penerangan: "Keseluruhan tapak terdiri daripada profil tanah yang keras, kering, dan mempunyai keupayaan galas (bearing capacity) yang tinggi.",
+            impak: "TIPIKAL — Kos kerja asas rendah, tempoh pembinaan optimum, dan kaedah pembinaan konvensional.",
+            mitigasi: "TIPIKAL — Ujian penyiasatan tanah (SI) standard mengikut garis panduan JKR.",
+            lcc: "TIPIKAL — Perbelanjaan asas (CapEx) dan penyelenggaraan struktur bawah tanah (OpEx) adalah optimum."
+          },
+          KUNING: {
+            score: 8,
+            label: "Separuh tanah stabil, sebahagian berpaya lembut atau berbatu (< 50%).",
+            indicator: "Wujud tumbuhan air (nipah/rumbia), tanah lembut tenggelam dipijak, atau bongkah batu besar timbul pada kurang separuh kawasan.",
+            penerangan: "Sebahagian kawasan tapak mempunyai lapisan tanah lembut (aluvium/organik) atau permukaan berbatu yang memerlukan rawatan tanah setempat.",
+            impak: "Kos pembinaan meningkat berbanding tipikal, tempoh kerja tanah lebih panjang, dan memerlukan sistem asas lebih kompleks.",
+            mitigasi: "Laksanakan ujian SI terperinci (Borehole / Vane Shear), guna kaedah Semi-Complex Ground Treatment (gantian tanah / geotekstil) dan zonkan bangunan utama di bahagian tanah keras.",
+            lcc: "Peningkatan CapEx (+20%) untuk perunding pakar geoteknikal & cerucuk lebih dalam, serta OpEx sederhana bagi pemantauan mendapan."
+          },
+          MERAH: {
+            score: 2,
+            label: "Hampir keseluruhan tapak berpaya lembut / tanah organik dalam (> 50%).",
+            indicator: "Majoriti kawasan tapak berlumpur lembut, tanah gambut/paya pesisir, atau batuan hampar yang luas (bebas sisa toksik).",
+            penerangan: "Profil tanah lemah secara menyeluruh dengan risiko mendapan berterusan (consolidation settlement) jangka panjang yang tinggi.",
+            impak: "Lonjakan kos pembinaan ekstrem, kelewatan masa pemampatan tanah berbulan-bulan, dan risiko tinggi kerja luar jangka (unforeseen circumstances).",
+            mitigasi: "Wajibkan Complex Ground Treatment (Preloading & Vertical Drains - PVD, stone columns, atau papak gantung piling) serta ujian makmal geoteknikal mendalam.",
+            lcc: "CapEx melonjak +50% ke atas untuk rawatan bumi; OpEx jangka panjang tinggi bagi pembaikan keretakan struktur dan jalan mendap."
+          }
+        }
+      },
+      {
+        code: "D2C",
+        title: "Geoteknikal (Topografi & Saliran Permukaan)",
+        maxScore: 10,
+        criticalNote: "Penilaian Kerja Tanah Cut & Fill (10 Markah)",
+        options: {
+          HIJAU: {
+            score: 10,
+            label: "Rata sepenuhnya & bebas takungan air.",
+            indicator: "Imej satelit dan lawatan tapak menunjukkan permukaan rata seperti padang tanpa kolam takungan atau bukit kecil.",
+            penerangan: "Topografi tapak rata secara semula jadi dengan aliran saliran permukaan yang baik ke parit awam sedia ada.",
+            impak: "TIPIKAL — Kerja merata tanah minimum tanpa keperluan mengimport atau membuang tanah keluar dari tapak.",
+            mitigasi: "TIPIKAL — Reka bentuk sistem perparitan monsun perimeter standard.",
+            lcc: "TIPIKAL — Kos kerja tanah (CapEx) dan penyelenggaraan saliran (OpEx) terkawal."
+          },
+          KUNING: {
+            score: 5,
+            label: "Kurang daripada separuh (< 50%) berbukit kecil atau bertakung air.",
+            indicator: "Anggaran pecahan melalui imej satelit/tapak menunjukkan sebahagian kecil lot mempunyai bukit rendah atau lekukan bertakung air.",
+            penerangan: "Kombinasi kawasan rata dan sedikit kawasan berbukit/bertakung yang mewujudkan zon peralihan jenis tanah (transition zone).",
+            impak: "Risiko Mendapan Pembezaan (Differential Settlement) sekiranya bangunan dibina merentasi zon tanah asal dan zon tanah tambak.",
+            mitigasi: "Seimbangkan kerja potong dan tambak (Cut & Fill) secara dalaman, pasang saliran bawah tanah (sub-soil drainage), dan guna sendi pengembangan (expansion joints).",
+            lcc: "CapEx meningkat (+15% hingga +20%) bagi cerucuk berbeza (differential piling); OpEx sederhana bagi pemeriksaan sendi bangunan & turapan."
+          },
+          MERAH: {
+            score: 2,
+            label: "Lebih daripada separuh (> 50%) berbukit tinggi atau berpaya/bertakung.",
+            indicator: "Majoriti keluasan lot terdiri daripada bukit curam yang diselangi kawasan takungan air mendalam.",
+            penerangan: "Kecacatan topografi serampang dua mata yang menuntut pemotongan bukit besar-besaran, penambakan luas, dan kawalan air aktif.",
+            impak: "Kelewatan jadual pra-pembinaan akibat kebergantungan cuaca serta ancaman kegagalan cerun dan hakisan lodak ekstrem.",
+            mitigasi: "Pembinaan dinding penahan konkrit berskala besar, penggantian tanah terkawal, sistem perparitan gergasi, dan pemasangan sensor pergerakan cerun (inclinometer).",
+            lcc: "CapEx melambung untuk kerja sivil berat; OpEx berterusan seumur hidup bagi penyelenggaraan pam air aktif dan pembaikan mendapan."
+          }
+        }
+      },
+      {
+        code: "D2D",
+        title: "Risiko Banjir & Aras Platform",
+        maxScore: 10,
+        criticalNote: "Ketahanan Bencana & Iklim (10 Markah)",
+        options: {
+          HIJAU: {
+            score: 10,
+            label: "Bebas Banjir (Tiada rekod sejarah banjir atau takungan monsun).",
+            indicator: "Semakan portal Public InfoBanjir (JPS) dan kesan fizikal pada pokok/tiang mengesahkan tapak bebas banjir.",
+            penerangan: "Aras tanah sedia ada berada jauh di atas paras banjir sejarah tertinggi kawasan setempat.",
+            impak: "TIPIKAL — Tidak memerlukan penambakan aras platform khas atau struktur tebatan banjir tambahan.",
+            mitigasi: "TIPIKAL — Sistem saliran mesra alam (MSMA) standard.",
+            lcc: "TIPIKAL — Tiada premium kos kalis banjir pada fasa pembinaan mahupun operasi."
+          },
+          KUNING: {
+            score: 5,
+            label: "Banjir Bermusim / Banjir Kilat Ringan (< 1.0 meter).",
+            indicator: "Rekod banjir kilat bermusim paras buku lali hingga lutut semasa hujan lebat luar biasa.",
+            penerangan: "Tapak terdedah kepada limpahan air permukaan bermusim yang memerlukan peninggian aras lantai (platform level).",
+            impak: "Peningkatan kos kerja tanah tambakan dan keperluan menaik taraf sistem saliran keluar ke sungai/parit utama.",
+            mitigasi: "Tinggikan aras platform bangunan melebihi aras banjir 100 ARI JPS, bina kolam tadahan (OSD/RTB), dan tempatkan bilik M&E kritikal di aras tinggi.",
+            lcc: "CapEx meningkat (+10% hingga +20%) untuk kerja tambakan & saliran; OpEx sederhana bagi pembersihan kelodak kolam tadahan."
+          },
+          MERAH: {
+            score: 2,
+            label: "Kawasan Tadahan Banjir Kerap / Dalam (1.0 meter – 3.0 meter).",
+            indicator: "Tapak kerap ditenggelami banjir setiap musim tengkujuh pada kedalaman ketara (masih di bawah had mutlak >3.0m).",
+            penerangan: "Lokasi berisiko tinggi dinaiki air setiap tahun yang menuntut reka bentuk kalis banjir menyeluruh dan perlindungan aset.",
+            impak: "Risiko kerosakan perkakasan ICT/elektrik, gangguan operasi perkhidmatan awam semasa monsun, dan kos pembinaan tinggi.",
+            mitigasi: "Guna reka bentuk bangunan bertiang (stilt architecture), benteng penahan banjir (bund), rumah pam automatik, serta pelan kontingensi pemindahan.",
+            lcc: "CapEx dan OpEx meningkat tinggi bagi penyelenggaraan pam banjir kekal, insurans aset, dan pemulihan pasca-monsun."
+          }
+        }
+      },
+      {
+        code: "D3A",
+        title: "Pemilikan Tapak & Bebanan Fizikal",
+        maxScore: 15,
+        criticalNote: "Wajaran Kritikal — Risiko Masa & Perundangan (15 Markah)",
+        options: {
+          HIJAU: {
+            score: 15,
+            label: "100% Hak Milik Kerajaan (PTP / Negeri). Tapak kosong bebas bebanan.",
+            indicator: "Sijil Carian Rasmi Pejabat Tanah mengesahkan milik PTP/Kerajaan dan lawatan tapak mendapati tanah kosong sepenuhnya.",
+            penerangan: "Tapak sedia untuk diserahkan kepada kontraktor serta-merta tanpa sebarang urusan pengambilan tanah atau pengosongan.",
+            impak: "TIPIKAL — Sifar kos pampasan tanah dan sifar kelewatan perundangan sebelum kerja tapak dimulakan.",
+            mitigasi: "TIPIKAL — Pemasangan papan tanda hak milik Kerajaan dan pagar keselamatan tapak segera.",
+            lcc: "TIPIKAL — Tiada kos pengosongan luar jangka atau tuntutan lanjutan masa (EOT) kontraktor."
+          },
+          KUNING: {
+            score: 8,
+            label: "Milik Kerajaan dengan bebanan ringan (kebun kecil) ATAU tanah swasta dalam proses akhir (bajet APT lulus).",
+            indicator: "Terdapat tanaman kontan/struktur sementara tidak kekal dengan pelan pengosongan, atau proses pindah milik berdana sedang berjalan.",
+            penerangan: "Tapak mempunyai bebanan pentadbiran ringan atau pencerobohan kecil yang mempunyai pelan penyelesaian dan jaminan peruntukan.",
+            impak: "Risiko kelewatan jadual beberapa bulan bagi urusan notis pengosongan, warta pemberimilikan, atau bayaran sagu hati.",
+            mitigasi: "Sediakan jadual pengosongan tapak sebelum surat setuju terima (SST) dikeluarkan dan peruntukkan kos operasi pembersihan/ex-gratia.",
+            lcc: "CapEx merangkumi bayaran sagu hati/pengosongan terkawal tanpa menjejaskan bajet fizikal bangunan."
+          },
+          MERAH: {
+            score: 2,
+            label: "Pengambilan Tanah Kompleks (berbilang penama / tanah adat Sabah & Sarawak) / pencerobohan luas.",
+            indicator: "Peruntukan APT ada tetapi melibatkan pertikaian pusaka berbilang penama, proses tanah adat NCR, atau ladang haram berskala besar.",
+            penerangan: "Urusan pewartaan, perbicaraan nilai pampasan, dan pengosongan fizikal berisiko berlarutan melebihi 12 hingga 24 bulan.",
+            impak: "Kelewatan kritikal penyerahan tapak yang boleh mencetuskan tuntutan kerugian kontraktor (Loss & Expense) dan kenaikan harga bahan (VOP).",
+            mitigasi: "Selesaikan sepenuhnya pewartaan di bawah Akta Pengambilan Tanah 1960 dan pengosongan fizikal sebelum tender pembinaan diiklankan.",
+            lcc: "Peningkatan ketara CapEx akibat rayuan pampasan mahkamah dan inflasi kos pembinaan sepanjang tempoh tertangguh."
+          }
+        }
+      },
+      {
+        code: "D3B",
+        title: "Zon Penampan, Kawasan Sensitif Alam Sekitar (KSAS) & Pantai",
+        maxScore: 10,
+        criticalNote: "Pematuhan Alam Sekitar & JAS (10 Markah)",
+        options: {
+          HIJAU: {
+            score: 10,
+            label: "Patuh sepenuhnya anjakan KSAS (> 400m) & jauh dari zon pesisir pantai.",
+            indicator: "Ukuran di portal i-Plan PLANMalaysia & Google Maps menunjukkan jarak selesa melebihi 400m dari hutan simpan, sungai utama, atau pantai.",
+            penerangan: "Tapak berada di zon pembangunan biasa tanpa kekangan alam sekitar sensitif atau keperluan laporan EIA khas.",
+            impak: "TIPIKAL — Proses kelulusan Kebenaran Merancang (KM) dan pelan bangunan mengikut tempoh piagam standard.",
+            mitigasi: "TIPIKAL — Pematuhan kawalan kelodak dan hakisan (ESCP) standard semasa pembinaan.",
+            lcc: "TIPIKAL — Tiada kos rawatan efluen khas atau struktur perlindungan marin."
+          },
+          KUNING: {
+            score: 5,
+            label: "Berhampiran sumber air / KSAS Tahap 3 (jarak 150m – 400m) dengan pematuhan bersyarat.",
+            indicator: "Terletak dalam radius 150m hingga 400m dari sungai, tasik, atau zon penampan kawalan alam sekitar.",
+            penerangan: "Pembangunan dibenarkan dengan syarat teknikal tambahan daripada JAS, JPS, dan PBT bagi melindungi kualiti sumber air.",
+            impak: "Keperluan penyediaan zon penampan hijau dalaman dan sistem perangkap minyak/kelodak yang lebih ketat.",
+            mitigasi: "Sesuaikan susun atur bangunan mengikut syarat teknikal JAS/JPS serta laksanakan pemantauan kualiti air larian permukaan.",
+            lcc: "Peningkatan sederhana CapEx dan OpEx bagi penyelenggaraan sistem rawatan air kumbahan dan penampan hijau."
+          },
+          MERAH: {
+            score: 2,
+            label: "KSAS Tahap 2 / Zon anjakan pesisir pantai (400m – 1.0km) yang memerlukan EIA & perlindungan ombak.",
+            indicator: "Berada dalam zon kawalan pesisir pantai atau bersempadan ekosistem sensitif yang mewajibkan ulasan pelbagai agensi teknikal.",
+            penerangan: "Memerlukan kelulusan Laporan EIA dan ulasan bersepadu (PLANMalaysia, JPS, JAS, Jabatan Laut, Jabatan Perhutanan).",
+            impak: "Tempoh kelulusan pra-pembinaan yang panjang serta keperluan reka bentuk struktur tahan hakisan/garam marin.",
+            mitigasi: "Lantik perunding EIA bertauliah lebih awal, guna bahan binaan tahan kakisan marin, dan bina struktur penampan hakisan.",
+            lcc: "Peningkatan tinggi CapEx (Marine Protection & EIA) serta OpEx audit pematuhan alam sekitar sepanjang hayat bangunan."
+          }
+        }
+      },
+      {
+        code: "D4A",
+        title: "Lokasi, Kapasiti Trafik & Akses Kecemasan",
+        maxScore: 10,
+        criticalNote: "Ketersampaian & Logistik (10 Markah)",
+        options: {
+          HIJAU: {
+            score: 10,
+            label: "Jalan berturap sedia ada (< 0.1 km), laluan luas untuk Bomba & bebas banjir.",
+            indicator: "Kenderaan boleh terus masuk dari jalan utama berturap dua hala (<100m) dengan ruang pusingan jentera Bomba yang mencukupi.",
+            penerangan: "Akses jalan utama sedia ada berkapasiti tinggi, dekat dengan rangkaian pengangkutan awam, dan tidak terputus semasa hujan lebat.",
+            impak: "TIPIKAL — Tiada keperluan membina jalan penghubung luar atau jambatan baharu.",
+            mitigasi: "TIPIKAL — Penyediaan persimpangan masuk-keluar piawaian JKR/PBT.",
+            lcc: "TIPIKAL — Sifar kos pembinaan jalan luar tapak dan penyelenggaraan jalan persendirian."
+          },
+          KUNING: {
+            score: 5,
+            label: "Memerlukan kerja naik taraf jalan sedia ada / laluan akses terhad (0.1 km – 1.0 km).",
+            indicator: "Jalan masuk sedia ada sempit (satu lorong / jalan kampung berturap nipis) yang perlu dilebarkan untuk laluan jentera berat dan Bomba.",
+            penerangan: "Terdapat rizab jalan sah, namun struktur jalan sedia ada tidak menampung beban trafik projek dan piawaian keselamatan Bomba.",
+            impak: "Tambahan skop kerja infrastruktur luar (external works) untuk pelebaran jalan, lampu jalan, dan perparitan bahu jalan.",
+            mitigasi: "Masukkan skop kerja menaik taraf jalan dan persimpangan ke dalam anggaran bajet projek serta selaraskan penyerahan jalan kepada JKR/PBT.",
+            lcc: "CapEx meningkat bagi kerja turapan dan pengalihan utiliti tepi jalan; OpEx rendah jika diserahkan kepada pihak berkuasa tempatan."
+          },
+          MERAH: {
+            score: 2,
+            label: "Laluan tidak berturap / jauh (1.0 km – 2.0 km) / perlu jambatan baharu atau terputus banjir.",
+            indicator: "Rizab jalan sah wujud dalam had 2.0 km, tetapi keadaan fizikal berbatu/tanah merah, merentasi sungai, atau tenggelam ketika banjir.",
+            penerangan: "Memerlukan pembinaan jalan akses baharu yang panjang, struktur jambatan/pembetung kekotak, atau laluan alternatif kalis banjir.",
+            impak: "Lonjakan besar kos infrastruktur luar sebelum jentera pembinaan bangunan utama dapat memasuki tapak.",
+            mitigasi: "Peruntukkan bajet berasingan bagi pembinaan jalan masuk dan jambatan pada fasa awal kontrak (Enabling Works).",
+            lcc: "CapEx dan OpEx meningkat ketara untuk pembinaan serta penyelenggaraan jangka panjang jalan akses dan jambatan."
+          }
+        }
+      },
+      {
+        code: "D4B",
+        title: "Kecekapan Saiz & Skala Peluasan Masa Hadapan",
+        maxScore: 5,
+        criticalNote: "Fleksibiliti Susun Atur (5 Markah)",
+        options: {
+          HIJAU: {
+            score: 5,
+            label: "Keluasan & bentuk lot optimum; mempunyai rizab tanah untuk peluasan Fasa 2.",
+            indicator: "Bentuk lot sekata (segi empat) dan masih berbaki 30%–40% ruang kosong selepas susun atur blok utama dan parkir.",
+            penerangan: "Saiz tanah menyokong reka bentuk mendatar (low-rise) yang menjimatkan serta menyediakan rizab peluasan fasiliti pada masa hadapan.",
+            impak: "TIPIKAL — Boleh menggunakan pelan piawai (standard design) JKR dengan kos pembinaan yang paling ekonomik.",
+            mitigasi: "TIPIKAL — Zonkan rizab tanah Fasa 2 sebagai kawasan hijau atau parkir terbuka sementara.",
+            lcc: "TIPIKAL — Kos struktur dan penyelenggaraan mekanikal (lif/pam) adalah paling rendah."
+          },
+          KUNING: {
+            score: 3,
+            label: "Keluasan terhad; memerlukan binaan bertingkat padat tanpa rizab peluasan.",
+            indicator: "Lot muat untuk keperluan semasa melalui susunan bangunan bertingkat padat tanpa ruang tambahan untuk Fasa 2.",
+            penerangan: "Kekangan keluasan memaksa penggunaan guna tanah secara intensif dan menegak bagi mematuhi nisbah plot serta syarat parkir PBT.",
+            impak: "Pertambahan kos struktur bertingkat dan keperluan sistem M&E (lif dan pam penggalak) yang lebih tinggi.",
+            mitigasi: "Optimumkan reka bentuk bangunan bertingkat bersepadu serta susun atur parkir berlapis atau podium.",
+            lcc: "CapEx dan OpEx meningkat sederhana akibat penyelenggaraan lif, sistem pencegah kebakaran bertingkat, dan M&E."
+          },
+          MERAH: {
+            score: 1,
+            label: "Bentuk tanah tirus/sempit (patuh anjakan minimum) yang menuntut reka bentuk khas (Custom High-Rise).",
+            indicator: "Lot berbentuk segi tiga tajam atau memanjang sempit yang menyukarkan susunan blok piawai dan laluan pusingan Bomba.",
+            penerangan: "Geometri tapak yang mencabar memaksa reka bentuk seni bina khusus (custom design), bangunan tinggi, atau parkir bawah tanah.",
+            impak: "Tempoh reka bentuk lebih lama, kos struktur dan M&E per meter persegi yang tinggi, serta tiada ruang peluasan masa depan.",
+            mitigasi: "Lantik perunding reka bentuk khusus dan semak semula keperluan ruang (SOA) agar selari dengan had fizikal tapak.",
+            lcc: "CapEx dan OpEx tinggi sepanjang hayat fasiliti bagi penyelenggaraan sistem bangunan tinggi (high-rise M&E)."
+          }
+        }
+      },
+      {
+        code: "D4C",
+        title: "Utiliti Asas & Ketersambungan Digital",
+        maxScore: 5,
+        criticalNote: "Kesediaan Infrastruktur Bekalan (5 Markah)",
+        options: {
+          HIJAU: {
+            score: 5,
+            label: "Semua utiliti (elektrik, air, fiber optik) tersedia dalam lingkungan < 500 meter.",
+            indicator: "Tiang/pencawang TNB, paip air utama, dan rangkaian 4G/5G/fiber optik berada bersebelahan atau dalam jarak 500m dari tapak.",
+            penerangan: "Punca bekalan utiliti utama berkapasiti mencukupi berada terus di sempadan atau jarak sangat dekat dengan tapak.",
+            impak: "TIPIKAL — Penyambungan utiliti pantas dengan caj sambungan standard yang minimum.",
+            mitigasi: "TIPIKAL — Kemukakan permohonan bekalan awal kepada TNB, operator air, dan penyedia telekomunikasi.",
+            lcc: "TIPIKAL — Kos sambungan awal (CapEx) dan bil operasi utiliti (OpEx) pada kadar komersial biasa."
+          },
+          KUNING: {
+            score: 3,
+            label: "Jarak punca utiliti antara 500 meter hingga 1.0 kilometer dari tapak.",
+            indicator: "Ukuran jarak di Google Maps ke pencawang TNB atau paip air utama terdekat adalah antara 500m hingga 1.0km.",
+            penerangan: "Memerlukan kerja menarik kabel voltan rendah/tinggi, penyambungan paip utama, dan pembinaan Pencawang Elektrik (PE) dalaman.",
+            impak: "Peningkatan kos infrastruktur penyambungan luar dan keperluan penyediaan tapak PE di dalam kawasan projek.",
+            mitigasi: "Sediakan peruntukan tambahan bagi Caj Sambungan Modal (Capital Contribution) TNB/SPAN dan penarikan kabel gentian optik.",
+            lcc: "CapEx meningkat bagi kos penyambungan utiliti awal; OpEx kekal pada kadar tarif utiliti biasa."
+          },
+          MERAH: {
+            score: 1,
+            label: "Jarak utiliti 1.0 km – 2.0 km (caj sambungan tinggi) ATAU > 2.0 km dengan sistem Off-Grid terancang.",
+            indicator: "Punca bekalan berada pada radius 1.0km–2.0km atau kawasan pedalaman tanpa liputan fiber yang memerlukan penyelesaian luar grid.",
+            penerangan: "Menarik kabel fiber dan paip utama jarak jauh menuntut perbelanjaan besar atau memerlukan integrasi sistem kelestarian kendiri.",
+            impak: "Pengeluaran wang Kerajaan yang signifikan sebelum fungsi bangunan bermula sekiranya bergantung sepenuhnya kepada sambungan grid jauh.",
+            mitigasi: "Guna internet satelit berorbit rendah (LEO / Starlink Enterprise / VSAT), pasang Solar PV + bateri (BESS), serta sistem Telaga Tiub / SPAH industri.",
+            lcc: "Beralih daripada CapEx kabel jarak jauh kepada OpEx langganan satelit dan penyelenggaraan sistem solar/air kendiri."
+          }
+        }
+      }
+    ];
+
+    // =========================================================================
+    // 3. APPLICATION STATE & STORAGE MANAGEMENT
+    // =========================================================================
+    const STORAGE_KEY = 'jpts_penilaian_tapak_2026_v1';
+    let resetConfirmPending = false;
+    let resetConfirmTimer = null;
+
+    const state = {
+      meta: {
+        namaProjek: '',
+        kodTapak: '',
+        agensi: '',
+        lokasi: '',
+        lotKeluasan: '',
+        tarikh: '',
+        pegawaiPenilai: ''
+      },
+      fasa1: {},
+      fasa1Guides: {},
+      fasa2: {},
+      fasa2Notes: {},
+      fasa2SimulatedOpen: false
+    };
+
+    function initDefaultState() {
+      const todayIso = new Date().toISOString().split('T')[0];
+      state.meta = {
+        namaProjek: '',
+        kodTapak: '',
+        agensi: '',
+        lokasi: '',
+        lotKeluasan: '',
+        tarikh: todayIso,
+        pegawaiPenilai: ''
+      };
+      state.fasa1 = {};
+      state.fasa1Guides = {};
+      fasa1Criteria.forEach(item => {
+        state.fasa1[item.id] = 'LULUS';
+        state.fasa1Guides[item.id] = false;
+      });
+      state.fasa2 = {};
+      state.fasa2Notes = {};
+      fasa2Dimensions.forEach((dim, idx) => {
+        state.fasa2[idx] = 'HIJAU';
+        state.fasa2Notes[idx] = '';
+      });
+      state.fasa2SimulatedOpen = false;
+    }
+
+    // =========================================================================
+    // 4. UI HELPERS: MODAL & TOAST NOTIFICATIONS
+    // =========================================================================
+    function toggleToolkitModal(show) {
+      const modal = document.getElementById('toolkit-modal');
+      if (!modal) return;
+      if (show) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function showToast(message, type = 'info') {
+      const existing = document.getElementById('app-toast');
+      if (existing) existing.remove();
+
+      const styles = {
+        success: 'bg-emerald-900 border-emerald-500 text-white',
+        warning: 'bg-amber-900 border-amber-400 text-white',
+        error: 'bg-red-900 border-red-500 text-white',
+        info: 'bg-gov-navy border-gov-gold text-white'
+      };
+
+      const toast = document.createElement('div');
+      toast.id = 'app-toast';
+      toast.className = `fixed bottom-5 right-5 z-50 max-w-sm px-4 py-3 rounded-xl shadow-xl border-l-4 text-xs font-bold flex items-center gap-2.5 transition-all no-print ${styles[type] || styles.info}`;
+      toast.innerHTML = `<span>${message}</span>`;
+      document.body.appendChild(toast);
+
+      setTimeout(() => {
+        if (toast && toast.parentNode) {
+          toast.style.opacity = '0';
+          setTimeout(() => toast.remove(), 250);
+        }
+      }, 3400);
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // =========================================================================
+    // 5. RENDER FASA 1 (15 KRITERIA SARINGAN MANDATORI)
+    // =========================================================================
+    function renderFasa1() {
+      const container = document.getElementById('fasa1-container');
+      if (!container) return;
+
+      container.innerHTML = fasa1Criteria.map(item => {
+        const isLulus = state.fasa1[item.id] === 'LULUS';
+        const isGuideOpen = !!state.fasa1Guides[item.id];
+
+        return `
+          <div class="rounded-xl border transition-all p-4 ${
+            isLulus ? 'border-slate-200 bg-white' : 'border-red-400 bg-red-50/60 shadow-sm'
+          }">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div class="flex-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2 py-0.5 rounded text-xs font-extrabold ${
+                    isLulus ? 'bg-slate-100 text-gov-navy' : 'bg-red-600 text-white'
+                  }">KRITERIA ${item.id}</span>
+                  <h3 class="text-sm font-extrabold text-slate-900">${item.title}</h3>
+                  <button type="button" onclick="toggleSingleFasa1Guide(${item.id})"
+                    class="ml-auto lg:ml-2 px-2.5 py-1 rounded-lg text-[11px] font-bold border flex items-center gap-1 transition ${
+                      isGuideOpen
+                        ? 'bg-gov-navy text-white border-gov-navy'
+                        : 'bg-slate-50 hover:bg-slate-100 text-gov-navy border-slate-300'
+                    }">
+                    <i data-lucide="help-circle" class="w-3.5 h-3.5 text-gov-gold"></i>
+                    Kaedah Pengukuran &amp; Bukti
+                    <i data-lucide="${isGuideOpen ? 'chevron-up' : 'chevron-down'}" class="w-3 h-3"></i>
+                  </button>
+                </div>
+
+                <div class="mt-2 grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
+                  <div class="px-2.5 py-1.5 rounded-lg ${isLulus ? 'bg-emerald-50/90 border border-emerald-200 text-emerald-950' : 'bg-slate-50 border border-slate-200 text-slate-500'}">
+                    <span class="font-bold text-emerald-700">Lulus:</span> ${item.lulus}
+                  </div>
+                  <div class="px-2.5 py-1.5 rounded-lg ${!isLulus ? 'bg-red-100 border border-red-300 text-red-950' : 'bg-slate-50 border border-slate-200 text-slate-500'}">
+                    <span class="font-bold text-red-700">Gagal:</span> ${item.gagal}
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="setFasa1Status(${item.id}, 'LULUS')"
+                  class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition flex items-center gap-1.5 ${
+                    isLulus
+                      ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm'
+                      : 'bg-white text-slate-600 border-slate-300 hover:bg-emerald-50'
+                  }">
+                  <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                  LULUS
+                </button>
+                <button type="button" onclick="setFasa1Status(${item.id}, 'GAGAL')"
+                  class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition flex items-center gap-1.5 ${
+                    !isLulus
+                      ? 'bg-red-600 text-white border-red-700 shadow-sm'
+                      : 'bg-white text-slate-600 border-slate-300 hover:bg-red-50'
+                  }">
+                  <i data-lucide="x-circle" class="w-4 h-4"></i>
+                  GAGAL
+                </button>
+              </div>
+            </div>
+
+            ${isGuideOpen ? `
+              <div class="mt-3 pt-3 border-t border-slate-200 grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs bg-slate-50/90 p-3 rounded-xl">
+                <div class="md:col-span-2">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-gov-navy block mb-0.5">Kaedah Pengukuran &amp; Semakan Tapak / GIS:</span>
+                  <p class="text-slate-700 leading-relaxed">${item.method}</p>
+                </div>
+                <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800 block mb-0.5">Bukti Sokongan Wajib:</span>
+                  <p class="text-slate-800 font-semibold leading-relaxed">${item.evidence}</p>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 6. RENDER FASA 2 (MATRIKS 10 DIMENSI BERWAJARAN 100 MARKAH)
+    // =========================================================================
+    function renderFasa2() {
+      const container = document.getElementById('fasa2-container');
+      if (!container) return;
+
+      container.innerHTML = fasa2Dimensions.map((dim, idx) => {
+        const selectedKey = state.fasa2[idx] || 'HIJAU';
+        const activeOpt = dim.options[selectedKey] || dim.options.HIJAU;
+        const noteVal = state.fasa2Notes[idx] || '';
+
+        const renderOptionCard = (key, titleText, colorTheme) => {
+          const opt = dim.options[key];
+          if (!opt) {
+            return `
+              <div class="rounded-xl border border-dashed border-slate-200 bg-slate-50/70 p-3.5 flex flex-col justify-center items-center text-center text-slate-400">
+                <span class="text-xs font-bold uppercase">${titleText}</span>
+                <span class="text-[11px] mt-1">Tiada kategori merah bagi dimensi ini</span>
+              </div>
+            `;
+          }
+
+          const isSelected = selectedKey === key;
+          const themeMap = {
+            HIJAU: {
+              active: 'border-emerald-600 bg-emerald-50/90 ring-2 ring-emerald-500/30',
+              inactive: 'border-slate-200 bg-white hover:border-emerald-300 hover:bg-emerald-50/30',
+              badge: 'bg-emerald-600 text-white',
+              dot: 'bg-emerald-500'
+            },
+            KUNING: {
+              active: 'border-amber-500 bg-amber-50/90 ring-2 ring-amber-500/30',
+              inactive: 'border-slate-200 bg-white hover:border-amber-300 hover:bg-amber-50/30',
+              badge: 'bg-amber-500 text-slate-950',
+              dot: 'bg-amber-500'
+            },
+            MERAH: {
+              active: 'border-red-600 bg-red-50/90 ring-2 ring-red-500/30',
+              inactive: 'border-slate-200 bg-white hover:border-red-300 hover:bg-red-50/30',
+              badge: 'bg-red-600 text-white',
+              dot: 'bg-red-500'
+            }
+          };
+          const t = themeMap[colorTheme];
+
+          return `
+            <button type="button" onclick="setFasa2Risk(${idx}, '${key}')"
+              class="text-left rounded-xl border-2 p-3.5 transition-all flex flex-col justify-between ${isSelected ? t.active : t.inactive}">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-slate-800">
+                    <span class="w-2.5 h-2.5 rounded-full ${t.dot}"></span>
+                    ${titleText}
+                  </span>
+                  <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold ${t.badge}">
+                    ${opt.score} / ${dim.maxScore} Markah
+                  </span>
+                </div>
+                <p class="text-xs font-bold text-slate-900 leading-snug">${opt.label}</p>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-slate-200/80 text-[11px] text-slate-600 leading-relaxed">
+                <strong class="text-gov-navy">Petunjuk Pengukuran:</strong> ${opt.indicator}
+              </div>
+            </button>
+          `;
+        };
+
+        return `
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/40 overflow-hidden shadow-sm">
+            <!-- Dimension Header -->
+            <div class="bg-slate-100 px-5 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-gov-navy text-white text-xs font-extrabold">${dim.code}</span>
+                <h3 class="text-sm sm:text-base font-extrabold text-slate-900">${dim.title}</h3>
+                <span class="text-xs font-semibold text-slate-500">• ${dim.criticalNote}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-slate-600">Skor Dipilih:</span>
+                <span class="px-3 py-1 rounded-lg bg-gov-navy text-gov-gold text-xs font-extrabold">
+                  ${activeOpt.score} / ${dim.maxScore}
+                </span>
+              </div>
+            </div>
+
+            <div class="p-5 space-y-4">
+              <!-- Risk Level Cards -->
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                ${renderOptionCard('HIJAU', 'HIJAU (Risiko Rendah)', 'HIJAU')}
+                ${renderOptionCard('KUNING', 'KUNING (Risiko Sederhana)', 'KUNING')}
+                ${renderOptionCard('MERAH', 'MERAH (Risiko Tinggi)', 'MERAH')}
+              </div>
+
+              <!-- Auto-Generated 4 Analysis Boxes -->
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-gov-navy mb-1">1. Penerangan Teknikal</div>
+                  <p class="text-slate-700 leading-relaxed">${activeOpt.penerangan}</p>
+                </div>
+                <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800 mb-1">2. Impak Pelaksanaan</div>
+                  <p class="text-slate-700 leading-relaxed">${activeOpt.impak}</p>
+                </div>
+                <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800 mb-1">3. Cadangan Mitigasi</div>
+                  <p class="text-slate-700 leading-relaxed">${activeOpt.mitigasi}</p>
+                </div>
+                <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-red-800 mb-1">4. Life Cycle Cost (LCC)</div>
+                  <p class="text-slate-700 leading-relaxed">${activeOpt.lcc}</p>
+                </div>
+              </div>
+
+              <!-- Panel Notes / Evidence Input -->
+              <div>
+                <label for="note-dim-${idx}" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                  Catatan / Bukti Semakan Panel untuk ${dim.code} (Dipaparkan pada Laporan PDF):
+                </label>
+                <input type="text" id="note-dim-${idx}" value="${escapeHtml(noteVal)}" oninput="setFasa2Note(${idx}, this.value)"
+                  placeholder="Cth: Semakan i-Plan / Google Earth Pro / Lawatan tapak mengesahkan keadaan fizikal semasa..."
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-gov-navy" />
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 7. CALCULATE SCORES & UPDATE REPORT + STICKY DASHBOARD
+    // =========================================================================
+    function updateCalculationsAndReport() {
+      // 1. Evaluate Fasa 1
+      const failedItems = fasa1Criteria.filter(item => state.fasa1[item.id] === 'GAGAL');
+      const passedCount = fasa1Criteria.length - failedItems.length;
+      const isFasa1Pass = failedItems.length === 0;
+
+      // Sticky Fasa 1 UI
+      const stickyF1Status = document.getElementById('sticky-fasa1-status');
+      const stickyF1Badge = document.getElementById('sticky-fasa1-badge');
+      if (stickyF1Status && stickyF1Badge) {
+        if (isFasa1Pass) {
+          stickyF1Status.textContent = '15 / 15 LULUS';
+          stickyF1Status.className = 'text-xs sm:text-sm font-extrabold text-emerald-700 mt-0.5';
+          stickyF1Badge.className = 'w-3 h-3 rounded-full bg-emerald-500 shrink-0';
+        } else {
+          stickyF1Status.textContent = `GAGAL FASA 1 (${failedItems.length} ISU)`;
+          stickyF1Status.className = 'text-xs sm:text-sm font-extrabold text-red-700 mt-0.5';
+          stickyF1Badge.className = 'w-3 h-3 rounded-full bg-red-600 shrink-0 animate-pulse';
+        }
+      }
+
+      // Fasa 1 Alert Banner & Fasa 2 Lock State
+      const alertBanner = document.getElementById('fasa1-alert-banner');
+      const failedListEl = document.getElementById('fasa1-failed-list');
+      const fasa2LockPill = document.getElementById('fasa2-lock-pill');
+      const fasa2LockedNotice = document.getElementById('fasa2-locked-notice');
+      const fasa2Body = document.getElementById('fasa2-body');
+      const btnToggleLock = document.getElementById('btn-toggle-fasa2-lock');
+
+      if (!isFasa1Pass) {
+        if (alertBanner) alertBanner.classList.remove('hidden');
+        if (failedListEl) {
+          failedListEl.innerHTML = failedItems
+            .map(f => `<li>Kriteria ${f.id}: ${f.title}</li>`)
+            .join('');
+        }
+        if (fasa2LockPill) fasa2LockPill.classList.remove('hidden');
+
+        if (state.fasa2SimulatedOpen) {
+          if (fasa2LockedNotice) fasa2LockedNotice.classList.add('hidden');
+          if (fasa2Body) fasa2Body.classList.remove('hidden');
+          if (btnToggleLock) btnToggleLock.textContent = 'Kunci Semula Fasa 2';
+        } else {
+          if (fasa2LockedNotice) fasa2LockedNotice.classList.remove('hidden');
+          if (fasa2Body) fasa2Body.classList.add('hidden');
+          if (btnToggleLock) btnToggleLock.textContent = 'Buka Fasa 2 untuk Simulasi Sahaja';
+        }
+      } else {
+        if (alertBanner) alertBanner.classList.add('hidden');
+        if (fasa2LockPill) fasa2LockPill.classList.add('hidden');
+        if (fasa2LockedNotice) fasa2LockedNotice.classList.add('hidden');
+        if (fasa2Body) fasa2Body.classList.remove('hidden');
+      }
+
+      // Report Fasa 1 Banner & Checklist
+      const repF1Banner = document.getElementById('rep-fasa1-banner');
+      if (repF1Banner) {
+        if (isFasa1Pass) {
+          repF1Banner.className = 'p-3.5 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-950 text-xs mb-3';
+          repF1Banner.innerHTML = `
+            <div class="flex flex-wrap items-center gap-2 font-extrabold text-emerald-900">
+              <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[11px]">MELEPASI SARINGAN MANDATORI (LULUS)</span>
+              <span>15 daripada 15 Kriteria Halangan Mutlak Dipatuhi</span>
+            </div>
+            <p class="mt-1 text-emerald-900">Tapak cadangan bebas daripada halangan perundangan mutlak, risiko cerun Kelas IV (>35°), sesar seismik aktif, pencemaran toksik, dan memenuhi syarat keluasan bersih serta akses Bomba.</p>
+          `;
+        } else {
+          const failBullets = failedItems.map(f => `<li><strong>[${f.id}] ${f.title}:</strong> ${f.gagal}</li>`).join('');
+          repF1Banner.className = 'p-3.5 rounded-xl border-2 border-red-400 bg-red-50 text-red-950 text-xs mb-3';
+          repF1Banner.innerHTML = `
+            <div class="flex flex-wrap items-center gap-2 font-extrabold text-red-900">
+              <span class="px-2 py-0.5 rounded bg-red-600 text-white text-[11px]">GAGAL SARINGAN MANDATORI — DITOLAK MUTLAK</span>
+              <span>${failedItems.length} Kriteria Gagal (${passedCount}/15 Lulus)</span>
+            </div>
+            <ul class="list-disc list-inside mt-1.5 space-y-0.5 text-red-900">${failBullets}</ul>
+          `;
+        }
+      }
+
+      const repF1Checklist = document.getElementById('rep-fasa1-checklist');
+      if (repF1Checklist) {
+        repF1Checklist.innerHTML = fasa1Criteria.map(item => {
+          const ok = state.fasa1[item.id] === 'LULUS';
+          return `
+            <div class="px-2.5 py-1.5 rounded border flex items-center justify-between gap-2 ${
+              ok ? 'bg-slate-50 border-slate-200 text-slate-800' : 'bg-red-50 border-red-300 text-red-950 font-bold'
+            }">
+              <span class="leading-snug">${item.id}. ${item.title}</span>
+              <span class="shrink-0 px-1.5 py-0.5 rounded text-[10px] font-extrabold ${
+                ok ? 'bg-emerald-100 text-emerald-800' : 'bg-red-600 text-white'
+              }">${ok ? 'LULUS' : 'GAGAL'}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 2. Evaluate Fasa 2 Scores
+      let totalScore = 0;
+      let countHijau = 0;
+      let countKuning = 0;
+      let countMerah = 0;
+
+      const matrixRowsHtml = fasa2Dimensions.map((dim, idx) => {
+        const key = state.fasa2[idx] || 'HIJAU';
+        const opt = dim.options[key] || dim.options.HIJAU;
+        const noteText = (state.fasa2Notes[idx] || '').trim() || '-';
+
+        totalScore += opt.score;
+        if (key === 'HIJAU') countHijau++;
+        else if (key === 'KUNING') countKuning++;
+        else if (key === 'MERAH') countMerah++;
+
+        const badgeClass =
+          key === 'HIJAU'
+            ? 'bg-emerald-100 text-emerald-900 border-emerald-300'
+            : key === 'KUNING'
+            ? 'bg-amber-100 text-amber-950 border-amber-300'
+            : 'bg-red-100 text-red-950 border-red-300';
+
+        return `
+          <tr class="align-top text-[11px] leading-snug">
+            <td class="py-2 px-2.5 border-r border-slate-200 font-bold text-slate-900">
+              <span class="text-gov-navy font-extrabold">${dim.code}:</span> ${dim.title}
+            </td>
+            <td class="py-2 px-2 border-r border-slate-200 text-center">
+              <span class="inline-block px-2 py-0.5 rounded border font-extrabold text-[10px] ${badgeClass}">
+                ${key}
+              </span>
+              <div class="font-extrabold text-slate-900 mt-1">${opt.score} / ${dim.maxScore}</div>
+            </td>
+            <td class="py-2 px-2.5 border-r border-slate-200 text-slate-800">${opt.penerangan}</td>
+            <td class="py-2 px-2.5 border-r border-slate-200 text-slate-800">${opt.impak}</td>
+            <td class="py-2 px-2.5 border-r border-slate-200 text-slate-800">${opt.mitigasi}</td>
+            <td class="py-2 px-2.5 border-r border-slate-200 text-slate-800">${opt.lcc}</td>
+            <td class="py-2 px-2.5 text-slate-700 italic">${escapeHtml(noteText)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const repMatrixTbody = document.getElementById('rep-matrix-tbody');
+      if (repMatrixTbody) repMatrixTbody.innerHTML = matrixRowsHtml;
+
+      // Update Sticky Score & Risk Counters
+      const stickyScoreText = document.getElementById('sticky-score-text');
+      const stickyScoreBar = document.getElementById('sticky-score-bar');
+      if (stickyScoreText) stickyScoreText.textContent = `${totalScore} / 100`;
+      if (stickyScoreBar) {
+        stickyScoreBar.style.width = `${totalScore}%`;
+        stickyScoreBar.className = `h-1.5 rounded-full transition-all duration-300 ${
+          !isFasa1Pass || totalScore < 60
+            ? 'bg-red-600'
+            : totalScore < 80
+            ? 'bg-amber-500'
+            : 'bg-emerald-600'
+        }`;
+      }
+
+      const elHijau = document.getElementById('count-hijau');
+      const elKuning = document.getElementById('count-kuning');
+      const elMerah = document.getElementById('count-merah');
+      if (elHijau) elHijau.textContent = countHijau;
+      if (elKuning) elKuning.textContent = countKuning;
+      if (elMerah) elMerah.textContent = countMerah;
+
+      const repTableTotalBadge = document.getElementById('rep-table-total-badge');
+      const repTfootScore = document.getElementById('rep-tfoot-score');
+      const repTfootBreakdown = document.getElementById('rep-tfoot-breakdown');
+      if (repTableTotalBadge) repTableTotalBadge.textContent = `${totalScore} / 100`;
+      if (repTfootScore) repTfootScore.textContent = `${totalScore} / 100`;
+      if (repTfootBreakdown) {
+        repTfootBreakdown.textContent = `Taburan Risiko: ${countHijau} Hijau | ${countKuning} Kuning | ${countMerah} Merah`;
+      }
+
+      // 3. Evaluate Fasa 3 Final Verdict
+      const stickyDecBox = document.getElementById('sticky-decision-box');
+      const stickyDecText = document.getElementById('sticky-decision-text');
+      const cardOptimum = document.getElementById('thresh-card-optimum');
+      const cardBersyarat = document.getElementById('thresh-card-bersyarat');
+      const cardDitolak = document.getElementById('thresh-card-ditolak');
+      const verdictBox = document.getElementById('rep-final-verdict-box');
+      const verdictTitle = document.getElementById('rep-final-verdict-title');
+      const verdictScore = document.getElementById('rep-final-verdict-score');
+      const verdictDesc = document.getElementById('rep-final-verdict-desc');
+
+      const sigFinalScore = document.getElementById('sig-final-score');
+      const sigFasa1Status = document.getElementById('sig-fasa1-status');
+      const sigFinalVerdict = document.getElementById('sig-final-verdict');
+
+      // Reset threshold cards to inactive styling
+      [cardOptimum, cardBersyarat, cardDitolak].forEach(card => {
+        if (!card) return;
+        card.className = 'p-3 rounded-xl border border-slate-200 bg-slate-50 opacity-65';
+      });
+
+      let finalVerdictShort = '';
+
+      if (!isFasa1Pass) {
+        finalVerdictShort = 'DITOLAK (GAGAL FASA 1)';
+        if (stickyDecBox && stickyDecText) {
+          stickyDecBox.className = 'flex-1 bg-red-50 px-3.5 py-2 rounded-xl border border-red-400 flex items-center justify-between';
+          stickyDecText.className = 'text-xs sm:text-sm font-extrabold text-red-800 mt-0.5';
+          stickyDecText.textContent = 'DITOLAK (GAGAL FASA 1)';
+        }
+        if (cardDitolak) {
+          cardDitolak.classList.remove('border', 'border-slate-200', 'bg-slate-50', 'opacity-65');
+          cardDitolak.classList.add('border-2', 'border-red-600', 'bg-red-50');
+        }
+        if (verdictBox && verdictTitle && verdictScore && verdictDesc) {
+          verdictBox.className = 'p-3.5 rounded-2xl border-2 border-red-600 bg-red-50';
+          verdictTitle.className = 'text-base sm:text-lg font-extrabold text-red-950 mt-0.5';
+          verdictTitle.textContent = 'DITOLAK SERTA-MERTA (GAGAL SARINGAN MANDATORI FASA 1)';
+          verdictScore.className = 'text-2xl font-extrabold text-red-700';
+          verdictScore.innerHTML = `GAGAL <span class="text-xs text-slate-500">(${totalScore}/100)</span>`;
+          verdictDesc.className = 'text-xs text-red-900 mt-1.5 leading-relaxed';
+          verdictDesc.textContent = `Tapak gagal pada ${failedItems.length} kriteria halangan mutlak Fasa 1. Mengikut prosedur tadbir urus penilaian tapak Kerajaan, cadangan ini ditolak tanpa perlu pertimbangan lanjut dan agensi wajib mengemukakan tapak alternatif.`;
+        }
+        if (sigFasa1Status) {
+          sigFasa1Status.className = 'px-2 py-0.5 rounded text-[10px] font-extrabold bg-red-100 text-red-800';
+          sigFasa1Status.textContent = 'FASA 1: GAGAL';
+        }
+        if (sigFinalVerdict) {
+          sigFinalVerdict.className = 'font-extrabold text-xs text-red-800 block mt-0.5';
+        }
+      } else if (totalScore >= 80) {
+        finalVerdictShort = 'LULUS (OPTIMUM — TERUSKAN PEROLEHAN)';
+        if (stickyDecBox && stickyDecText) {
+          stickyDecBox.className = 'flex-1 bg-emerald-50 px-3.5 py-2 rounded-xl border border-emerald-300 flex items-center justify-between';
+          stickyDecText.className = 'text-xs sm:text-sm font-extrabold text-emerald-800 mt-0.5';
+          stickyDecText.textContent = 'LULUS (OPTIMUM)';
+        }
+        if (cardOptimum) {
+          cardOptimum.classList.remove('border', 'border-slate-200', 'bg-slate-50', 'opacity-65');
+          cardOptimum.classList.add('border-2', 'border-emerald-600', 'bg-emerald-50');
+        }
+        if (verdictBox && verdictTitle && verdictScore && verdictDesc) {
+          verdictBox.className = 'p-3.5 rounded-2xl border-2 border-emerald-600 bg-emerald-50';
+          verdictTitle.className = 'text-base sm:text-lg font-extrabold text-emerald-950 mt-0.5';
+          verdictTitle.textContent = 'LULUS (OPTIMUM — TERUSKAN PEROLEHAN)';
+          verdictScore.className = 'text-2xl font-extrabold text-emerald-700';
+          verdictScore.innerHTML = `${totalScore}<span class="text-xs text-slate-400">/100</span>`;
+          verdictDesc.className = 'text-xs text-emerald-900 mt-1.5 leading-relaxed';
+          verdictDesc.textContent = 'Tapak melepasi kesemua 15 kriteria saringan mandatori Fasa 1 dan mencapai skor optimum (80–100). Projek berdaya maju untuk diteruskan ke peringkat perolehan menggunakan siling peruntukan standard tanpa suntikan bajet mitigasi luar jangka.';
+        }
+        if (sigFasa1Status) {
+          sigFasa1Status.className = 'px-2 py-0.5 rounded text-[10px] font-extrabold bg-emerald-100 text-emerald-800';
+          sigFasa1Status.textContent = 'FASA 1: LULUS';
+        }
+        if (sigFinalVerdict) {
+          sigFinalVerdict.className = 'font-extrabold text-xs text-emerald-800 block mt-0.5';
+        }
+      } else if (totalScore >= 60) {
+        finalVerdictShort = 'LULUS BERSYARAT (PERLU MITIGASI LCC)';
+        if (stickyDecBox && stickyDecText) {
+          stickyDecBox.className = 'flex-1 bg-amber-50 px-3.5 py-2 rounded-xl border border-amber-400 flex items-center justify-between';
+          stickyDecText.className = 'text-xs sm:text-sm font-extrabold text-amber-900 mt-0.5';
+          stickyDecText.textContent = 'LULUS BERSYARAT';
+        }
+        if (cardBersyarat) {
+          cardBersyarat.classList.remove('border', 'border-slate-200', 'bg-slate-50', 'opacity-65');
+          cardBersyarat.classList.add('border-2', 'border-amber-500', 'bg-amber-50');
+        }
+        if (verdictBox && verdictTitle && verdictScore && verdictDesc) {
+          verdictBox.className = 'p-3.5 rounded-2xl border-2 border-amber-500 bg-amber-50';
+          verdictTitle.className = 'text-base sm:text-lg font-extrabold text-amber-950 mt-0.5';
+          verdictTitle.textContent = 'LULUS BERSYARAT (MOHON KELULUSAN BAJET MITIGASI / LCC)';
+          verdictScore.className = 'text-2xl font-extrabold text-amber-700';
+          verdictScore.innerHTML = `${totalScore}<span class="text-xs text-slate-400">/100</span>`;
+          verdictDesc.className = 'text-xs text-amber-900 mt-1.5 leading-relaxed';
+          verdictDesc.textContent = 'Tapak lulus Fasa 1 tetapi mempunyai risiko teknikal/LCC sederhana hingga tinggi (60–79 markah). Kelulusan tertakluk kepada penyediaan kertas justifikasi peruntukan tambahan CapEx/OpEx (MoF / KE) bagi melaksanakan pelan mitigasi yang disenaraikan sebelum pewartaan.';
+        }
+        if (sigFasa1Status) {
+          sigFasa1Status.className = 'px-2 py-0.5 rounded text-[10px] font-extrabold bg-emerald-100 text-emerald-800';
+          sigFasa1Status.textContent = 'FASA 1: LULUS';
+        }
+        if (sigFinalVerdict) {
+          sigFinalVerdict.className = 'font-extrabold text-xs text-amber-800 block mt-0.5';
+        }
+      } else {
+        finalVerdictShort = 'DITOLAK (SKOR < 60 — TIDAK EKONOMIK)';
+        if (stickyDecBox && stickyDecText) {
+          stickyDecBox.className = 'flex-1 bg-red-50 px-3.5 py-2 rounded-xl border border-red-400 flex items-center justify-between';
+          stickyDecText.className = 'text-xs sm:text-sm font-extrabold text-red-800 mt-0.5';
+          stickyDecText.textContent = 'DITOLAK (< 60)';
+        }
+        if (cardDitolak) {
+          cardDitolak.classList.remove('border', 'border-slate-200', 'bg-slate-50', 'opacity-65');
+          cardDitolak.classList.add('border-2', 'border-red-600', 'bg-red-50');
+        }
+        if (verdictBox && verdictTitle && verdictScore && verdictDesc) {
+          verdictBox.className = 'p-3.5 rounded-2xl border-2 border-red-600 bg-red-50';
+          verdictTitle.className = 'text-base sm:text-lg font-extrabold text-red-950 mt-0.5';
+          verdictTitle.textContent = 'DITOLAK (TIDAK EKONOMIK — BEBAN KOS KITARAN HAYAT TINGGI)';
+          verdictScore.className = 'text-2xl font-extrabold text-red-700';
+          verdictScore.innerHTML = `${totalScore}<span class="text-xs text-slate-400">/100</span>`;
+          verdictDesc.className = 'text-xs text-red-900 mt-1.5 leading-relaxed';
+          verdictDesc.textContent = 'Walaupun melepasi saringan asas Fasa 1, skor keseluruhan berada di bawah ambang 60 markah. Unjuran kos rawatan tanah, pemilikan, utiliti, dan penyenggaraan jangka panjang (LCC) melebihi daya maju pelaburan awam. Tapak alternatif wajib dicari.';
+        }
+        if (sigFasa1Status) {
+          sigFasa1Status.className = 'px-2 py-0.5 rounded text-[10px] font-extrabold bg-emerald-100 text-emerald-800';
+          sigFasa1Status.textContent = 'FASA 1: LULUS';
+        }
+        if (sigFinalVerdict) {
+          sigFinalVerdict.className = 'font-extrabold text-xs text-red-800 block mt-0.5';
+        }
+      }
+
+      if (sigFinalScore) sigFinalScore.textContent = `${totalScore} / 100`;
+      if (sigFinalVerdict) sigFinalVerdict.textContent = finalVerdictShort;
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    // =========================================================================
+    // 8. USER INTERACTION HANDLERS (FASA 1, FASA 2 & METADATA)
+    // =========================================================================
+    function setFasa1Status(id, status) {
+      state.fasa1[id] = status;
+      renderFasa1();
+      updateCalculationsAndReport();
+      saveDraftToLocal(false);
+    }
+
+    function setAllFasa1(status) {
+      fasa1Criteria.forEach(item => {
+        state.fasa1[item.id] = status;
+      });
+      renderFasa1();
+      updateCalculationsAndReport();
+      saveDraftToLocal(false);
+      showToast('Semua 15 kriteria Fasa 1 ditandakan LULUS.', 'success');
+    }
+
+    function toggleSingleFasa1Guide(id) {
+      state.fasa1Guides[id] = !state.fasa1Guides[id];
+      renderFasa1();
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function toggleAllFasa1Guides() {
+      const anyClosed = fasa1Criteria.some(item => !state.fasa1Guides[item.id]);
+      fasa1Criteria.forEach(item => {
+        state.fasa1Guides[item.id] = anyClosed;
+      });
+      renderFasa1();
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function toggleFasa2Lock() {
+      state.fasa2SimulatedOpen = !state.fasa2SimulatedOpen;
+      updateCalculationsAndReport();
+    }
+
+    function setFasa2Risk(idx, riskKey) {
+      state.fasa2[idx] = riskKey;
+      renderFasa2();
+      updateCalculationsAndReport();
+      saveDraftToLocal(false);
+    }
+
+    function setFasa2Note(idx, value) {
+      state.fasa2Notes[idx] = value;
+      updateCalculationsAndReport();
+      saveDraftToLocal(false);
+    }
+
+    function onMetadataInput() {
+      state.meta.namaProjek = (document.getElementById('input-nama-projek')?.value || '');
+      state.meta.kodTapak = (document.getElementById('input-kod-tapak')?.value || '');
+      state.meta.agensi = (document.getElementById('input-agensi')?.value || '');
+      state.meta.lokasi = (document.getElementById('input-lokasi')?.value || '');
+      state.meta.lotKeluasan = (document.getElementById('input-lot-keluasan')?.value || '');
+      state.meta.tarikh = (document.getElementById('input-tarikh')?.value || '');
+      state.meta.pegawaiPenilai = (document.getElementById('input-pegawai-penilai')?.value || '');
+      syncMetadataToReport();
+      saveDraftToLocal(false);
+    }
+
+    function populateInputsFromState() {
+      const setVal = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.value = val || '';
+      };
+      setVal('input-nama-projek', state.meta.namaProjek);
+      setVal('input-kod-tapak', state.meta.kodTapak);
+      setVal('input-agensi', state.meta.agensi);
+      setVal('input-lokasi', state.meta.lokasi);
+      setVal('input-lot-keluasan', state.meta.lotKeluasan);
+      setVal('input-tarikh', state.meta.tarikh);
+      setVal('input-pegawai-penilai', state.meta.pegawaiPenilai);
+    }
+
+    function syncMetadataToReport() {
+      const nama = (state.meta.namaProjek || '').trim() || '- Belum Diisi -';
+      const kod = (state.meta.kodTapak || '').trim() || '-';
+      const agensi = (state.meta.agensi || '').trim() || '- Belum Diisi -';
+      const lokasi = (state.meta.lokasi || '').trim() || '- Belum Diisi -';
+      const lot = (state.meta.lotKeluasan || '').trim() || '- Belum Diisi -';
+      const pegawai = (state.meta.pegawaiPenilai || '').trim() || '-';
+
+      let tarikhFormatted = '-';
+      if (state.meta.tarikh) {
+        const parts = state.meta.tarikh.split('-');
+        if (parts.length === 3) {
+          tarikhFormatted = `${parts[2]}/${parts[1]}/${parts[0]}`;
+        } else {
+          tarikhFormatted = state.meta.tarikh;
+        }
+      }
+
+      const setText = (id, text) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+      };
+
+      setText('rep-nama-projek', nama);
+      setText('rep-kod-tapak', kod);
+      setText('rep-agensi', agensi);
+      setText('rep-lokasi', lokasi);
+      setText('rep-lot-keluasan', lot);
+      setText('rep-tarikh-pegawai', `${tarikhFormatted} • ${pegawai}`);
+
+      setText('sig-nama-projek', nama);
+      setText('sig-kod-tapak', kod);
+      setText('sig-pegawai', pegawai);
+      setText('sig-agensi', agensi === '- Belum Diisi -' ? '-' : agensi);
+      setText('sig-tarikh', tarikhFormatted);
+    }
+
+    // =========================================================================
+    // 9. DRAFT STORAGE, JSON IMPORT/EXPORT, PRESETS & RESET
+    // =========================================================================
+    function saveDraftToLocal(notify = true) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        if (notify) {
+          showToast('Draf penilaian berjaya disimpan ke pelayar.', 'success');
+        }
+      } catch (e) {
+        if (notify) {
+          showToast('Gagal menyimpan ke storan pelayar. Sila guna Eksport JSON.', 'warning');
+        }
+      }
+    }
+
+    function loadDraftFromLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          if (parsed.meta) state.meta = { ...state.meta, ...parsed.meta };
+          if (parsed.fasa1) state.fasa1 = { ...state.fasa1, ...parsed.fasa1 };
+          if (parsed.fasa1Guides) state.fasa1Guides = { ...state.fasa1Guides, ...parsed.fasa1Guides };
+          if (parsed.fasa2) state.fasa2 = { ...state.fasa2, ...parsed.fasa2 };
+          if (parsed.fasa2Notes) state.fasa2Notes = { ...state.fasa2Notes, ...parsed.fasa2Notes };
+          if (typeof parsed.fasa2SimulatedOpen === 'boolean') {
+            state.fasa2SimulatedOpen = parsed.fasa2SimulatedOpen;
+          }
+        }
+      } catch (e) {
+        console.warn('Unable to load saved draft:', e);
+      }
+    }
+
+    function exportDraftJson() {
+      try {
+        const safeName = ((state.meta.kodTapak || state.meta.namaProjek || 'Draf_Penilaian_Tapak').trim())
+          .replace(/[^a-zA-Z0-9_-]/g, '_')
+          .substring(0, 40);
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${safeName}_2026.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Fail JSON draf berjaya dieksport.', 'success');
+      } catch (e) {
+        showToast('Ralat semasa mengeksport fail JSON.', 'error');
+      }
+    }
+
+    function importDraftJson(event) {
+      const file = event.target?.files?.[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || typeof parsed !== 'object' || !parsed.fasa1 || !parsed.fasa2) {
+            throw new Error('Format fail JSON tidak sah.');
+          }
+          initDefaultState();
+          if (parsed.meta) state.meta = { ...state.meta, ...parsed.meta };
+          state.fasa1 = { ...state.fasa1, ...parsed.fasa1 };
+          if (parsed.fasa1Guides) state.fasa1Guides = { ...state.fasa1Guides, ...parsed.fasa1Guides };
+          state.fasa2 = { ...state.fasa2, ...parsed.fasa2 };
+          if (parsed.fasa2Notes) state.fasa2Notes = { ...state.fasa2Notes, ...parsed.fasa2Notes };
+          state.fasa2SimulatedOpen = !!parsed.fasa2SimulatedOpen;
+
+          populateInputsFromState();
+          syncMetadataToReport();
+          renderFasa1();
+          renderFasa2();
+          updateCalculationsAndReport();
+          saveDraftToLocal(false);
+          showToast('Fail draf JSON berjaya dimuat naik.', 'success');
+        } catch (err) {
+          showToast('Fail JSON tidak sah atau rosak.', 'error');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetForm() {
+      const btn = document.getElementById('btn-reset-form');
+      if (!resetConfirmPending) {
+        resetConfirmPending = true;
+        if (btn) {
+          btn.innerHTML = '<i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i> Klik Lagi untuk Sahkan';
+          if (window.lucide && typeof window.lucide.createIcons === 'function') {
+            window.lucide.createIcons();
+          }
+        }
+        showToast('Klik butang Set Semula sekali lagi dalam 4 saat untuk mengosongkan borang.', 'warning');
+        resetConfirmTimer = setTimeout(() => {
+          resetConfirmPending = false;
+          if (btn) {
+            btn.innerHTML = '<i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Set Semula';
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+              window.lucide.createIcons();
+            }
+          }
+        }, 4000);
+        return;
+      }
+
+      clearTimeout(resetConfirmTimer);
+      resetConfirmPending = false;
+      localStorage.removeItem(STORAGE_KEY);
+      initDefaultState();
+      const presetSel = document.getElementById('preset-selector');
+      if (presetSel) presetSel.value = '';
+      populateInputsFromState();
+      syncMetadataToReport();
+      renderFasa1();
+      renderFasa2();
+      updateCalculationsAndReport();
+      if (btn) {
+        btn.innerHTML = '<i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Set Semula';
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+      showToast('Borang telah diset semula kepada keadaan asal.', 'info');
+    }
+
+    function handlePresetChange(presetKey) {
+      if (!presetKey) return;
+      initDefaultState();
+      const todayIso = new Date().toISOString().split('T')[0];
+
+      if (presetKey === 'optimum') {
+        state.meta = {
+          namaProjek: 'Cadangan Pembinaan Kompleks Pentadbiran & Pusat Perkhidmatan Bersepadu Daerah Sepang',
+          kodTapak: 'JPTS/2026/SEL-014',
+          agensi: 'Jabatan Kerja Raya / Kementerian Dalam Negeri',
+          lokasi: 'Mukim Dengkil, Daerah Sepang, Selangor',
+          lotKeluasan: 'Lot PT 8821 (2.8615° N, 101.6820° E) — 4.50 Hektar',
+          tarikh: todayIso,
+          pegawaiPenilai: 'Ir. Ts. Hajah Noraini binti Kassim (Jurutera Awam Penguasa J52)'
+        };
+        state.fasa2 = {
+          0: 'HIJAU',
+          1: 'HIJAU',
+          2: 'HIJAU',
+          3: 'KUNING',
+          4: 'HIJAU',
+          5: 'HIJAU',
+          6: 'HIJAU',
+          7: 'KUNING',
+          8: 'HIJAU',
+          9: 'KUNING'
+        };
+        state.fasa2Notes = {
+          0: 'Tersenarai dalam Rolling Plan 1 RMKe-13.',
+          1: 'Profil Google Earth Pro menunjukkan kecerunan purata 6° (Kelas I).',
+          2: 'Semakan MyGeoMap JMG & lawatan tapak mengesahkan tanah laterit keras stabil.',
+          3: 'Sekitar 20% bahagian belakang lot sedikit beralun; boleh diseimbangkan secara Cut & Fill dalaman.',
+          4: 'Semakan Public InfoBanjir JPS mengesahkan bebas rekod banjir 20 tahun.',
+          5: 'Sijil Carian Rasmi PTG mengesahkan 100% milik Pesuruhjaya Tanah Persekutuan (PTP).',
+          6: 'Cetakan i-Plan PLANMalaysia mengesahkan jarak >450m dari zon KSAS.',
+          7: 'Jalan masuk sedia ada 1 lorong sepanjang 80m perlu dilebarkan kepada 2 lorong piawaian JKR.',
+          8: 'Keluasan bersih mencukupi untuk blok pentadbiran serta 35% rizab peluasan Fasa 2.',
+          9: 'Jarak pencawang TNB dan paip air utama sekitar 650m dari sempadan lot.'
+        };
+      } else if (presetKey === 'bersyarat') {
+        state.meta = {
+          namaProjek: 'Cadangan Pembinaan Klinik Kesihatan Jenis 3 & Kuarters Integrasi Kuala Selangor',
+          kodTapak: 'JPTS/2026/SEL-029',
+          agensi: 'Kementerian Kesihatan Malaysia (KKM)',
+          lokasi: 'Mukim Api-Api, Daerah Kuala Selangor, Selangor',
+          lotKeluasan: 'Lot 3109 (3.3140° N, 101.2610° E) — 3.20 Hektar',
+          tarikh: todayIso,
+          pegawaiPenilai: 'Encik Muhammad Hafiz bin Zulkifli (Ketua Penolong Pengarah M48)'
+        };
+        state.fasa2 = {
+          0: 'HIJAU',
+          1: 'HIJAU',
+          2: 'KUNING',
+          3: 'KUNING',
+          4: 'KUNING',
+          5: 'HIJAU',
+          6: 'KUNING',
+          7: 'HIJAU',
+          8: 'KUNING',
+          9: 'MERAH'
+        };
+        state.fasa2Notes = {
+          0: 'Projek keutamaan KKM bagi menampung kepadatan penduduk daerah.',
+          1: 'Permukaan tanah landai <10°.',
+          2: 'Sekitar 40% kawasan mempunyai lapisan tanah liat lembut; perlu Semi-Complex Ground Treatment.',
+          3: 'Terdapat kawasan rendah bertakung air hujan di bahagian selatan lot (<35% keluasan).',
+          4: 'Rekod banjir kilat bermusim 0.3m; aras platform bangunan perlu ditambak +1.0m.',
+          5: 'Tanah milik PTP sedia ada tanpa isu pencerobohan.',
+          6: 'Berhampiran parit saliran utama JPS (jarak 180m); perlu mematuhi syarat zon penampan JAS/JPS.',
+          7: 'Bersempadan terus dengan jalan utama JKR dua hala (<0.05km).',
+          8: 'Keluasan terhad; cadangan reka bentuk 3 tingkat padat dengan parkir podium.',
+          9: 'Jarak punca bekalan air utama dan PE TNB sekitar 1.4km; disyorkan integrasi Solar PV + SPAH industri.'
+        };
+      } else if (presetKey === 'nogo') {
+        state.meta = {
+          namaProjek: 'Cadangan Pembinaan Depoh Logistik & Stor Simpanan Wilayah',
+          kodTapak: 'JPTS/2026/PRK-007',
+          agensi: 'Jabatan Pengurusan Logistik Awam',
+          lokasi: 'Mukim Kamunting, Daerah Larut, Matang dan Selama, Perak',
+          lotKeluasan: 'Lot PT 1190 (4.8920° N, 100.7310° E) — 5.00 Hektar',
+          tarikh: todayIso,
+          pegawaiPenilai: 'Puan Siti Mariam binti Osman (Penolong Pengarah Kanan M52)'
+        };
+        state.fasa1[3] = 'GAGAL';
+        state.fasa1[4] = 'GAGAL';
+        state.fasa1[13] = 'GAGAL';
+        state.fasa1Guides[3] = true;
+        state.fasa1Guides[4] = true;
+        state.fasa1Guides[13] = true;
+      }
+
+      populateInputsFromState();
+      syncMetadataToReport();
+      renderFasa1();
+      renderFasa2();
+      updateCalculationsAndReport();
+      saveDraftToLocal(false);
+      showToast('Contoh data penilaian berjaya dimuatkan.', 'success');
+    }
+
+    // =========================================================================
+    // 10. DIRECT PDF GENERATION & PREVIEW MODAL (A4 LANDSCAPE)
+    // =========================================================================
+    let currentPdfBlobUrl = null;
+
+    function closePdfPreviewModal() {
+      const modal = document.getElementById('pdf-preview-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    async function generateExecutivePdf() {
+      const reportEl = document.getElementById('executive-report-section');
+      if (!reportEl) return;
+
+      if (typeof html2pdf === 'undefined') {
+        showToast('Pustaka PDF sedang dimuatkan. Membuka dialog cetakan pelayar...', 'warning');
+        window.print();
+        return;
+      }
+
+      const btnTop = document.getElementById('btn-top-pdf');
+      const btnBottom = document.getElementById('btn-bottom-pdf');
+      const origTopHtml = btnTop ? btnTop.innerHTML : '';
+      const origBottomHtml = btnBottom ? btnBottom.innerHTML : '';
+
+      if (btnTop) {
+        btnTop.disabled = true;
+        btnTop.innerHTML = '<i data-lucide="loader-2" class="w-4 h-4 animate-spin text-gov-gold"></i><span class="hidden sm:inline">Menjana...</span>';
+      }
+      if (btnBottom) {
+        btnBottom.disabled = true;
+        btnBottom.innerHTML = '<i data-lucide="loader-2" class="w-4 h-4 animate-spin text-gov-gold"></i>Menjana Dokumen PDF...';
+      }
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      showToast('Sedang menjana laporan PDF A4 Landskap...', 'info');
+      await new Promise(resolve => setTimeout(resolve, 80));
+
+      const safeCode = ((state.meta.kodTapak || state.meta.namaProjek || 'Laporan_Penilaian_Tapak').trim())
+        .replace(/[^a-zA-Z0-9_-]/g, '_')
+        .substring(0, 45);
+      const filename = `${safeCode}_Laporan_Tapak_2026.pdf`;
+
+      // Clone report into a clean top-left (0,0) wrapper so html2canvas never shifts horizontally
+      const exportWrapper = document.createElement('div');
+      exportWrapper.className = 'pdf-export-wrapper';
+      const clonedReport = reportEl.cloneNode(true);
+      clonedReport.removeAttribute('id');
+      clonedReport.classList.add('pdf-export-mode');
+      exportWrapper.appendChild(clonedReport);
+      document.body.appendChild(exportWrapper);
+
+      try {
+        const opt = {
+          margin: [8, 8, 8, 8],
+          filename: filename,
+          image: { type: 'jpeg', quality: 0.96 },
+          html2canvas: {
+            scale: 2,
+            useCORS: true,
+            letterRendering: true,
+            scrollX: 0,
+            scrollY: 0,
+            x: 0,
+            y: 0,
+            width: 1060,
+            windowWidth: 1060
+          },
+          jsPDF: {
+            unit: 'mm',
+            format: 'a4',
+            orientation: 'landscape'
+          },
+          pagebreak: {
+            mode: ['css', 'legacy'],
+            before: '.print-page-break-before',
+            avoid: ['.print-keep-together', 'tr']
+          }
+        };
+
+        const worker = html2pdf().set(opt).from(clonedReport).toPdf();
+        const pdf = await worker.get('pdf');
+        const totalPages = pdf.internal.getNumberOfPages();
+
+        if (currentPdfBlobUrl) {
+          URL.revokeObjectURL(currentPdfBlobUrl);
+        }
+        const pdfBlob = pdf.output('blob');
+        currentPdfBlobUrl = URL.createObjectURL(pdfBlob);
+
+        // Trigger file download
+        pdf.save(filename);
+
+        // Also display immediately inside the PDF Preview Modal so it is always visible
+        const modal = document.getElementById('pdf-preview-modal');
+        const iframe = document.getElementById('pdf-preview-iframe');
+        const dlLink = document.getElementById('pdf-direct-download-link');
+        const subtitle = document.getElementById('pdf-preview-subtitle');
+
+        if (dlLink) {
+          dlLink.href = currentPdfBlobUrl;
+          dlLink.download = filename;
+        }
+        if (subtitle) {
+          subtitle.textContent = `Fail: ${filename} • ${totalPages} Muka Surat (A4 Landskap)`;
+        }
+        if (iframe) {
+          iframe.src = currentPdfBlobUrl;
+        }
+        if (modal) {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }
+
+        showToast(`PDF berjaya dijana (${totalPages} muka surat).`, 'success');
+      } catch (err) {
+        console.error('PDF generation error:', err);
+        showToast('Ralat menjana PDF terus. Membuka dialog cetakan pelayar...', 'warning');
+        window.print();
+      } finally {
+        if (exportWrapper && exportWrapper.parentNode) {
+          exportWrapper.parentNode.removeChild(exportWrapper);
+        }
+        if (btnTop) {
+          btnTop.disabled = false;
+          btnTop.innerHTML = origTopHtml;
+        }
+        if (btnBottom) {
+          btnBottom.disabled = false;
+          btnBottom.innerHTML = origBottomHtml;
+        }
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+    }
+
+    function printExecutiveReport() {
+      showToast('Membuka dialog cetakan pelayar (jika disekat oleh pratonton, gunakan butang Jana PDF).', 'info');
+      window.print();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initDefaultState();
+      loadDraftFromLocal();
+      populateInputsFromState();
+      syncMetadataToReport();
+      renderFasa1();
+      renderFasa2();
+      updateCalculationsAndReport();
+    });
+  </script>
+</body>
+</html>
